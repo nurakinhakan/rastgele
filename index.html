@@ -114,14 +114,14 @@ function tune(){
   const [name,url,,site]=STATIONS[station];
   $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';
   syncRadio();musicBtn();
-  audio.src=url;
+  if(audio.error||audio.src!==url)audio.src=url;   // girişte bağlanmaya başladıysa baştan alma
   audio.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('track').textContent=': başlatmak için Müzik çal\'a bas'}});
   nowPlaying();
 }
 function stop(){on=playing=false;clearTimeout(retry);audio.pause();audio.removeAttribute('src');audio.load();$('track').textContent=': duraklatıldı';musicBtn()}
 function fail(){ // sıradaki radyoya geç, hepsi susarsa biraz bekleyip baştan dene
   if(!on)return;
-  playing=false;dead.add(station);
+  playing=false;dead.add(station);audio.removeAttribute('src');
   const next=Object.keys(STATIONS).find(k=>!dead.has(k));
   if(next){station=next;tune();return}
   dead.clear();moved=Infinity;$('track').textContent=': bağlantı yok, birazdan yeniden denenecek';
@@ -477,7 +477,7 @@ function next(){
 }
 const GUESTS={yunus:18,kopekbaligi:30,balina:45};
 const ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
-$('go').onclick=()=>{startNature();tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
+$('go').onclick=()=>{startNature();audio.preload='auto';audio.src=STATIONS[station][1];tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
 $('skip').onclick=()=>{mode='sea';cam=W+300;setAct('cast');at=dur-.05;$('skip').hidden=true};
 
 function update(dt){
