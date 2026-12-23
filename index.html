@@ -208,6 +208,7 @@ let talk='',talkEnd=0;
 function bubble(t,sec){talk=t;talkEnd=clock+sec}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function openPhone(){ // adam telefonundan radyoyu açar
+  phoned=true;$('skip').hidden=true;
   $('bar').hidden=false;wake();
   await sleep(900);
   for(let i=1;i<=4;i++){bubble('lofi'.slice(0,i)+'_',3);await sleep(260)}
@@ -397,6 +398,14 @@ function drawGuest(t){
     if(up>.05||tail>.05)for(let i=0;i<12;i++)px(g,foam,x+(tail>.05?10:-26)+i*(tail>.05?2.2:4.6)+Math.sin(t*2+i),y+(i%2),2,1);
   }
 }
+function drawDock(x){ // x: iskelenin sağ ucu
+  if(x<-4)return;
+  const top=wl-14;
+  for(let p=x-6;p>-8;p-=26){px(fg,'#4a3429',p,top,4,24);px(fg,'#6b4b38',p,top,1,24)}
+  px(fg,'#a37a52',0,top,x,2);px(fg,'#7a5740',0,top+2,x,3);
+  for(let p=x-9;p>0;p-=9)px(fg,'#5e4232',p,top,1,5);
+  px(fg,'#3a2c2a',x-28,top-26,2,26);px(fg,'#3a2c2a',x-28,top-27,8,2);px(fg,'#e9c46a',x-22,top-25,3,4); // lamba
+}
 const ANCHOR=['....aaa....','....a.a....','....aaa....','..aaaaaaa..','.....a.....','.....a.....','a....a....a','aa...a...aa','aaa..a..aaa','.aa..a..aa.','..aaaaaaa..','....aaa....'];
 function drawAnchor(Y,k,t){ // k: 0 dipte, 1 pruvada asılı
   const x=boatX+45,top=Y(45)-20,y=R(lerp(wl+13,top+9,k)),sway=j=>R(Math.sin(t*.9+j*.08)*(1-k)*1.2);
@@ -435,8 +444,8 @@ function arm(g,sx,sy,hx,hy,c){
 function drawMan(x,y,o,t){ // x,y: kalça
   const hood=wx[0]>.5||wx[3]>.6,g=fg;
   if(o.walk!=null){
-    const s=Math.sin(o.walk*11)*4;
-    for(const [d,c] of [[-s,'#2d3850'],[s,'#3c4a66']]){line(g,c,x-1,y-1,x-1+d,y+6,3);px(g,'#4a2f24',x-1+d,y+7,5,2)}
+    const s=o.walk?Math.sin(o.walk*11)*4:2.4;
+    for(const [d,c] of [[-s,'#4a5b80'],[s,'#5d719a']]){line(g,c,x-1,y-1,x-1+d,y+6,3);px(g,'#4a2f24',x-1+d,y+7,5,2)}
   }else{px(g,'#3c4a66',x-3,y-4,12,4);px(g,'#3c4a66',x+6,y-2,4,6)}
   arm(g,x+1,y-10,x+o.b[0],y+o.b[1],SHADE);
   if(o.item)o.item(x+o.b[0],y+o.b[1]);
@@ -454,7 +463,7 @@ function drawGull(x,y,fly,t){
 }
 
 /* ---------- Senaryo ---------- */
-let mode='title',T=0,cam=0,act='sit',at=0,dur=9,first=true,count=0,junk=0,guest=null,item='hamsi',splash=null;
+let mode='title',T=0,cam=0,act='sit',at=0,dur=9,phoned=false,count=0,junk=0,guest=null,item='hamsi',splash=null;
 let hf=[14,-6],hb=[8,-4],gull={t:-25,x:0,y:0};
 const IDLE={sit:[8,14],phone:[9,16],tea:[9,12],stretch:[2.5,3],nap:[10,16]};
 const DUR={bite:1.6,reel:1.6,lift:.7,hold:2,toss:.75,cast:1.3};
@@ -470,7 +479,6 @@ function next(){
   if(act==='reel')splash={x:62,t:0};
   if(act==='cast'){
     splash={x:86,t:0};
-    if(first){first=false;setAct('phone');dur=16;$('skip').hidden=true;openPhone();return}
     return setAct('sit');
   }
   setAct({bite:'reel',reel:'lift',lift:'hold',hold:'toss',toss:'cast'}[act]);
@@ -478,13 +486,13 @@ function next(){
 const GUESTS={yunus:18,kopekbaligi:30,balina:45};
 const ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
 $('go').onclick=()=>{startNature();audio.preload='auto';audio.src=STATIONS[station][1];tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
-$('skip').onclick=()=>{mode='sea';cam=W+300;setAct('cast');at=dur-.05;$('skip').hidden=true};
+$('skip').onclick=()=>{mode='sea';cam=W+300;setAct('cast');openPhone()};
 
 function update(dt){
   phase=(phase+dt/1440)%1;
   const k=1-Math.exp(-dt*1.1);
   cur=mixV(cur,palTarget(),k);wx=mixV(wx,WEATHER[weather].slice(1),k);
-  if(mode==='intro'){T+=dt;if(T>2.7&&T-dt<=2.7)splash={x:45,t:0};cam=ease((T-4.8)/7)*(W+300);if(T>9.6){mode='sea';setAct('cast')}}
+  if(mode==='intro'){T+=dt;if(T>3.7&&T-dt<=3.7)splash={x:45,t:0};if(T>6.3&&!phoned)openPhone();cam=ease((T-5.8)/8)*(W+300);if(T>14){mode='sea';setAct('cast')}}
   else if(mode==='sea'){if(cam<W+300)cam=Math.min(W+300,cam+dt*70);at+=dt;if(at>=dur)next()}
   // büyük misafirler: her an gelebilir, hiç gelmeyebilir. Sayılar ortalama bekleme (dakika).
   if(mode==='sea'&&!guest)for(const [k,min] of Object.entries(GUESTS))if(Math.random()<dt/(min*60)){guest={k,t:0,said:false};break}
@@ -506,6 +514,7 @@ function draw(t){
 
   const wind=wx[1],bob=Math.sin(t*1.15)*(1+wind*2),tilt=Math.sin(t*.9+1)*(.012+wind*.035),Y=x=>wl+R(bob+x*tilt);
   fg.clearRect(0,0,W,H);
+  drawDock(boatX-52-cam);
   drawBoatBack(Y);
   // sepet
   const bx=boatX-31,by=Y(-31)-10;
@@ -519,12 +528,14 @@ function draw(t){
   let mx=boatX-8,my=Y(-8)-11,o={head:0},tf=[17,-5],tb=[9,-3],ang=.88,bend=0,held=null,bob2=[86,8],lineOn=true,rod=mode==='sea',flip=false,haul=1;
   const p=at/dur;
   if(mode!=='sea'){
-    // 0-1 pruvaya yürür, 1-3.8 zinciri çeker, 3.8-4.8 yerine döner
-    const go=mode==='title'?0:ease(T)*(1-ease(T-3.8)),up=mode==='title'?0:ease(T*3)*(1-ease((T-4.6)*4));
+    // iskeleden atlar (0.2-0.9), pruvaya yürür, zinciri çeker (2-4.8), oturur, yolda telefonunu açar (6.3)
+    const dock=mode==='title'||T<.9,u=T-1,go=ease(u)*(1-ease(u-3.8)),up=1-ease((u-4.6)*4);
     mx=R(boatX+lerp(-8,23,go));my=Y(mx-boatX)-R(lerp(11,18,up));tf=[10,-3];tb=[8,-3];
-    if(up>.5)o.walk=go<.98?T:0;
+    if(up>.5)o.walk=go>0&&go<.98?T:0;
     if(go>.98){const h=T*7;tf=[12+Math.cos(h)*3,-8+Math.sin(h)*4];tb=[12-Math.cos(h)*3,-8-Math.sin(h)*4]}
-    flip=T>3.9&&up>.5;haul=mode==='title'?0:ease((T-1.1)/2.7);
+    if(dock){const j=mode==='title'?0:Math.max(0,(T-.2)/.7);mx=R(lerp(boatX-60,mx,j));my=lerp(wl-23,my,j)-Math.sin(j*Math.PI)*15;if(j){o.walk=.14;tf=[8,-18];tb=[-6,-17]}else{tf=[4,1];tb=[3,1]}}
+    flip=u>3.9&&up>.5;haul=mode==='title'?0:ease((u-1.1)/2.7);
+    if(phoned){tb=[9,-13];o.item=(x,y)=>px(fg,'#14161f',x,y-5,3,6);o.head=playing?+(mod(t*1.25,1)<.5):0}
   }else{
     const beat=playing&&IDLE[act]?+(mod(t*1.25,1)<.5):0;o.head=beat;
     if(act==='phone'){tb=[9,-13];o.item=(x,y)=>{px(fg,'#14161f',x,y-5,3,6)}}
@@ -556,7 +567,7 @@ function draw(t){
   if(flip){fg.save();fg.translate(2*mx+1,0);fg.scale(-1,1)}
   drawMan(mx,my,o,t);
   if(flip)fg.restore();
-  if(mode==='intro'&&T>1&&T<3.8)line(fg,'#8f99ab',mx+hf[0],my+hf[1],boatX+45,Y(45)-20);
+  if(mode==='intro'&&T>2&&T<4.8)line(fg,'#8f99ab',mx+hf[0],my+hf[1],boatX+45,Y(45)-20);
   if(held){const X=boatX+held[0]-4,YY=Y(0)+held[1];JUNK[item]?sprite(fg,JUNK[item][2],JUNK[item][1],X,YY):sprite(fg,FISH,FMAP[item],X,YY)}
   drawBoat(Y);drawAnchor(Y,haul,t);
   // ortam ışığı ön plana uygulanır
@@ -565,7 +576,7 @@ function draw(t){
   main.globalAlpha=.22;main.fillStyle=rgb(col(4));for(let j=0;j<9;j++)main.fillRect(boatX-46+j*2+R(Math.sin(t*2+j)*2),wl+5+j,94-j*5,1);main.globalAlpha=1;
   main.drawImage(fg.canvas,0,0);
   // su gövdenin altını örter
-  const foam=rgb(mixV(col(3),[255,255,255],.5)),sea=rgb(mixV(col(3),col(4),.6)),speed=mode==='intro'&&T>4.8;
+  const foam=rgb(mixV(col(3),[255,255,255],.5)),sea=rgb(mixV(col(3),col(4),.6)),speed=mode==='intro'&&T>5.8&&T<12.6;
   for(let x=-50;x<=50;x++){
     const w=R(wl+2+Math.sin(x*.25+t*2)*.9);main.globalAlpha=.72;px(main,sea,boatX+x,w,1,7);
     if(Math.sin(x*.4-t*1.6)>.1){main.globalAlpha=.7;px(main,foam,boatX+x,w)}
@@ -577,8 +588,9 @@ function draw(t){
   const n=cur[21];
   if(n>.1){
     glow(main,lx+1,ly-16,24,'#ffa040',n*.55);px(main,'#ffeaa8',lx,ly-18,2,3);
+    const d=boatX-52-cam;if(d>-40){glow(main,d-21,wl-37,22,'#ffa040',n*.5);px(main,'#ffeaa8',d-22,wl-39,3,4)}
   }
-  if(mode==='sea'&&act==='phone'){const X=mx+hb[0],Z=my+hb[1];px(main,'#bfe4ff',X,Z-4,1,4);glow(main,X-2,Z-5,9,'#7fb8ff',.2+n*.35)}
+  if(mode==='sea'?act==='phone':phoned){const X=mx+hb[0],Z=my+hb[1];px(main,'#bfe4ff',X,Z-4,1,4);glow(main,X-2,Z-5,9,'#7fb8ff',.2+n*.35)}
   // martı: gelir, pruvaya konar, gider
   const g=gull.t;
   if(mode==='sea'&&g>0){
@@ -589,7 +601,7 @@ function draw(t){
     else if(g<42)drawGull(lerp(hx,-10,((g-36)/6)**2),lerp(hy-3,hor*.2,(g-36)/6),true,t);
   }
   // notalar, uyku, ünlem
-  if(playing&&mode==='sea')for(let i=0;i<2;i++){const k=mod(t*.28+i*.5,1),X=mx+12+k*12+Math.sin(k*9+i)*3,Z=my-20-k*24;main.globalAlpha=Math.sin(k*Math.PI)*.8;px(main,'#ffe9b0',X,Z,2,2);px(main,'#ffe9b0',X+2,Z-4,1,5);px(main,'#ffe9b0',X+2,Z-4,3,1)}
+  if(playing)for(let i=0;i<2;i++){const k=mod(t*.28+i*.5,1),X=mx+12+k*12+Math.sin(k*9+i)*3,Z=my-20-k*24;main.globalAlpha=Math.sin(k*Math.PI)*.8;px(main,'#ffe9b0',X,Z,2,2);px(main,'#ffe9b0',X+2,Z-4,1,5);px(main,'#ffe9b0',X+2,Z-4,3,1)}
   main.globalAlpha=1;
   if(act==='nap'&&mode==='sea'){const k=mod(t*.5,1),X=mx-8-k*6,Z=my-26-k*10;main.globalAlpha=1-k;px(main,'#fff',X,Z,4,1);px(main,'#fff',X+2,Z+1);px(main,'#fff',X+1,Z+2);px(main,'#fff',X,Z+3,4,1);main.globalAlpha=1}
   if(act==='bite'){px(main,'#ffd34d',mx,my-33,2,5);px(main,'#ffd34d',mx,my-26,2,2)}
