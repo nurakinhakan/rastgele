@@ -24,7 +24,12 @@ button{cursor:pointer;background:none;border:0}
 #title{position:fixed;inset:12% 0 auto;text-align:center;padding:0 20px;text-shadow:0 2px 0 #12162c99}
 #title h1{font-size:clamp(52px,9vw,112px);line-height:1;margin:0;font-weight:600}
 #title p{margin:.5em 0 1.3em;font-size:20px}
-#title .solid{font-size:22px;text-shadow:none}
+#go{display:inline-flex;align-items:center;gap:14px;margin:4px;padding:12px 22px 12px 18px;font-size:24px;background:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 -4px #2c3560,0 12px #12162c66}
+#go svg{width:33px;height:36px;fill:var(--amber)}
+#go:hover{background:var(--paper);color:var(--ink);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),inset 0 -4px #cfc3a4,0 12px #12162c66}
+#go:hover svg{fill:var(--ink);transform:translateY(-3px)}
+#go:active{transform:translateY(4px)}
+#go:focus-visible{outline-offset:8px}
 #skip{position:fixed;right:20px;bottom:20px;background:#12162ccc;padding:.5em 1em}
 #say{max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis;position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);padding:2px 10px;white-space:nowrap;pointer-events:none}
 #bar{max-width:calc(100vw - 32px);position:fixed;left:16px;bottom:16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;padding:3px;transition:opacity .6s}
@@ -40,6 +45,7 @@ button{cursor:pointer;background:none;border:0}
 #song{font:14px/1.4 system-ui,sans-serif}
 .idle #bar:not(:focus-within){opacity:0}
 @media(max-width:700px){
+  #title{top:5%}
   #bar{left:8px;bottom:8px;max-width:calc(100vw - 16px);gap:4px}
 }
 #heard{width:min(560px,calc(100vw - 32px));max-height:min(70vh,640px);background:var(--ink);color:var(--paper);border:4px solid var(--paper);padding:18px 20px}
@@ -60,7 +66,7 @@ button{cursor:pointer;background:none;border:0}
 <main id="title">
   <h1>Rastgele</h1>
   <p>Sen çalış, o balık tutsun.</p>
-  <button class="solid" id="go">Denize açıl</button>
+  <button id="go"><svg viewBox="0 0 11 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1z"/></svg>Demir al</button>
 </main>
 <button id="skip" hidden>Geç</button>
 <div id="say" hidden></div>
@@ -391,17 +397,12 @@ function drawGuest(t){
     if(up>.05||tail>.05)for(let i=0;i<12;i++)px(g,foam,x+(tail>.05?10:-26)+i*(tail>.05?2.2:4.6)+Math.sin(t*2+i),y+(i%2),2,1);
   }
 }
-function drawDock(x){ // x: iskelenin sağ ucu
-  if(x<-4)return;
-  const top=wl-14;
-  for(let p=x-6;p>-8;p-=26){px(fg,'#4a3429',p,top,4,24);px(fg,'#6b4b38',p,top,1,24)}
-  px(fg,'#a37a52',0,top,x,2);px(fg,'#7a5740',0,top+2,x,3);
-  for(let p=x-9;p>0;p-=9)px(fg,'#5e4232',p,top,1,5);
-  const hx=x-104;                                  // kulübe
-  px(fg,'#8c4a3c',hx,top-28,38,28);for(let j=0;j<28;j+=4)px(fg,'#733a30',hx,top-28+j,38,1);
-  for(let j=0;j<12;j++)px(fg,j%3?'#4b566e':'#3a4358',hx-5+j,top-29-j,48-j*2,1);
-  px(fg,'#46302a',hx+23,top-18,9,18);px(fg,'#2b3350',hx+6,top-20,11,9);
-  px(fg,'#3a2c2a',x-28,top-26,2,26);px(fg,'#3a2c2a',x-28,top-27,8,2);px(fg,'#e9c46a',x-22,top-25,3,4);
+const ANCHOR=['....aaa....','....a.a....','....aaa....','..aaaaaaa..','.....a.....','.....a.....','a....a....a','aa...a...aa','aaa..a..aaa','.aa..a..aa.','..aaaaaaa..','....aaa....'];
+function drawAnchor(Y,k,t){ // k: 0 dipte, 1 pruvada asılı
+  const x=boatX+45,top=Y(45)-20,y=R(lerp(wl+13,top+9,k)),sway=j=>R(Math.sin(t*.9+j*.08)*(1-k)*1.2);
+  for(let j=top;j<y;j++){fg.globalAlpha=j>wl+2?.45:1;px(fg,(j-y)%3?'#8f99ab':'#4d5668',x+sway(j-top),j,(j-y)%3?1:2,1)}
+  ANCHOR.forEach((row,j)=>{const wet=y+j>wl+2;fg.globalAlpha=wet?.5:1;for(let i=0;i<11;i++)if(row[i]==='a')px(fg,wet?'#b4bdcc':i<5?'#4d5870':'#353d50',x-5+i+sway(y-top),y+j)});
+  fg.globalAlpha=1;
 }
 function drawBoatBack(Y){for(let x=-42;x<=44;x++)px(fg,x%14?'#6d4d38':'#5a3e2e',boatX+x,Y(x)-14-rise(x),1,6)}
 const rise=x=>R(x>12?((x-12)/38)**2*9:x<-34?((-34-x)/14)**2*3:0);
@@ -483,7 +484,7 @@ function update(dt){
   phase=(phase+dt/1440)%1;
   const k=1-Math.exp(-dt*1.1);
   cur=mixV(cur,palTarget(),k);wx=mixV(wx,WEATHER[weather].slice(1),k);
-  if(mode==='intro'){T+=dt;cam=ease((T-3.6)/7)*(W+300);if(T>8.8){mode='sea';setAct('cast')}}
+  if(mode==='intro'){T+=dt;if(T>2.7&&T-dt<=2.7)splash={x:45,t:0};cam=ease((T-4.8)/7)*(W+300);if(T>9.6){mode='sea';setAct('cast')}}
   else if(mode==='sea'){if(cam<W+300)cam=Math.min(W+300,cam+dt*70);at+=dt;if(at>=dur)next()}
   // büyük misafirler: her an gelebilir, hiç gelmeyebilir. Sayılar ortalama bekleme (dakika).
   if(mode==='sea'&&!guest)for(const [k,min] of Object.entries(GUESTS))if(Math.random()<dt/(min*60)){guest={k,t:0,said:false};break}
@@ -505,7 +506,6 @@ function draw(t){
 
   const wind=wx[1],bob=Math.sin(t*1.15)*(1+wind*2),tilt=Math.sin(t*.9+1)*(.012+wind*.035),Y=x=>wl+R(bob+x*tilt);
   fg.clearRect(0,0,W,H);
-  drawDock(boatX-52-cam);
   drawBoatBack(Y);
   // sepet
   const bx=boatX-31,by=Y(-31)-10;
@@ -516,15 +516,15 @@ function draw(t){
   const lx=boatX-45,ly=Y(-45)-16;px(fg,'#4a3429',lx,ly-14,2,16);px(fg,'#f4c860',lx-1,ly-19,4,5);px(fg,'#4a3429',lx-1,ly-20,4,1);
 
   // adam: konum ve poz
-  let mx=boatX-8,my=Y(-8)-11,o={head:0},tf=[17,-5],tb=[9,-3],ang=.88,bend=0,held=null,bob2=[86,8],lineOn=true,rod=mode==='sea';
+  let mx=boatX-8,my=Y(-8)-11,o={head:0},tf=[17,-5],tb=[9,-3],ang=.88,bend=0,held=null,bob2=[86,8],lineOn=true,rod=mode==='sea',flip=false,haul=1;
   const p=at/dur;
   if(mode!=='sea'){
-    const dx=boatX-60,dy=wl-23;
-    tf=[4,1];tb=[3,1];
-    if(mode==='title'){mx=dx-32;my=dy;o.walk=0}
-    else if(T<2){mx=dx-32+T*16;my=dy;o.walk=T;tf=[Math.sin(T*11)*5+1,0];tb=[-Math.sin(T*11)*5+1,0]}
-    else if(T<2.8){const j=(T-2)/.8;mx=lerp(dx,mx,j);my=lerp(dy,my,j)-Math.sin(j*Math.PI)*16;o.walk=.14;tf=[8,-18];tb=[-6,-17]}
-    else{tf=[10,-3];tb=[8,-3];if(T<3.1)my+=2}
+    // 0-1 pruvaya yürür, 1-3.8 zinciri çeker, 3.8-4.8 yerine döner
+    const go=mode==='title'?0:ease(T)*(1-ease(T-3.8)),up=mode==='title'?0:ease(T*3)*(1-ease((T-4.6)*4));
+    mx=R(boatX+lerp(-8,23,go));my=Y(mx-boatX)-R(lerp(11,18,up));tf=[10,-3];tb=[8,-3];
+    if(up>.5)o.walk=go<.98?T:0;
+    if(go>.98){const h=T*7;tf=[12+Math.cos(h)*3,-8+Math.sin(h)*4];tb=[12-Math.cos(h)*3,-8-Math.sin(h)*4]}
+    flip=T>3.9&&up>.5;haul=mode==='title'?0:ease((T-1.1)/2.7);
   }else{
     const beat=playing&&IDLE[act]?+(mod(t*1.25,1)<.5):0;o.head=beat;
     if(act==='phone'){tb=[9,-13];o.item=(x,y)=>{px(fg,'#14161f',x,y-5,3,6)}}
@@ -553,16 +553,19 @@ function draw(t){
       if(!held){px(fg,'#d8433a',e[0]-1,e[1]-2,3,2);px(fg,'#f4f0e6',e[0]-1,e[1],3,1)}
     }
   }
+  if(flip){fg.save();fg.translate(2*mx+1,0);fg.scale(-1,1)}
   drawMan(mx,my,o,t);
+  if(flip)fg.restore();
+  if(mode==='intro'&&T>1&&T<3.8)line(fg,'#8f99ab',mx+hf[0],my+hf[1],boatX+45,Y(45)-20);
   if(held){const X=boatX+held[0]-4,YY=Y(0)+held[1];JUNK[item]?sprite(fg,JUNK[item][2],JUNK[item][1],X,YY):sprite(fg,FISH,FMAP[item],X,YY)}
-  drawBoat(Y);
+  drawBoat(Y);drawAnchor(Y,haul,t);
   // ortam ışığı ön plana uygulanır
   fg.globalCompositeOperation='source-atop';fg.globalAlpha=Math.min(.7,cur[18]+wx[5]*.12);fg.fillStyle=rgb(col(5));fg.fillRect(0,0,W,H);
   fg.globalCompositeOperation='source-over';fg.globalAlpha=1;
   main.globalAlpha=.22;main.fillStyle=rgb(col(4));for(let j=0;j<9;j++)main.fillRect(boatX-46+j*2+R(Math.sin(t*2+j)*2),wl+5+j,94-j*5,1);main.globalAlpha=1;
   main.drawImage(fg.canvas,0,0);
   // su gövdenin altını örter
-  const foam=rgb(mixV(col(3),[255,255,255],.5)),sea=rgb(mixV(col(3),col(4),.6)),speed=mode==='intro'&&T>3.6?1:0;
+  const foam=rgb(mixV(col(3),[255,255,255],.5)),sea=rgb(mixV(col(3),col(4),.6)),speed=mode==='intro'&&T>4.8;
   for(let x=-50;x<=50;x++){
     const w=R(wl+2+Math.sin(x*.25+t*2)*.9);main.globalAlpha=.72;px(main,sea,boatX+x,w,1,7);
     if(Math.sin(x*.4-t*1.6)>.1){main.globalAlpha=.7;px(main,foam,boatX+x,w)}
@@ -574,7 +577,6 @@ function draw(t){
   const n=cur[21];
   if(n>.1){
     glow(main,lx+1,ly-16,24,'#ffa040',n*.55);px(main,'#ffeaa8',lx,ly-18,2,3);
-    const d=boatX-52-cam;if(d>-40){glow(main,d-21,wl-37,22,'#ffa040',n*.5);px(main,'#ffeaa8',d-22,wl-39,3,4);px(main,'#ffcf70',d-98,wl-34,11,9);px(main,'#5e3a2c',d-93,wl-34,1,9)}
   }
   if(mode==='sea'&&act==='phone'){const X=mx+hb[0],Z=my+hb[1];px(main,'#bfe4ff',X,Z-4,1,4);glow(main,X-2,Z-5,9,'#7fb8ff',.2+n*.35)}
   // martı: gelir, pruvaya konar, gider
