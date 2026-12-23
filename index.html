@@ -8,23 +8,23 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%231c2850' d='M0 0h8v8H0z'/><path fill='%23e8b33a' d='M3 2h2v2H3z'/><path fill='%23e9e4d4' d='M1 4h6v1H1zM2 5h4v1H2z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@600&display=swap">
 <style>
 :root{--ink:#12162c;--paper:#f1e9d6;--dim:#aeb2cc;--amber:#f0b840}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:16px/1.35 "Pixelify Sans",ui-monospace,monospace}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:21px/1.2 "Jersey 15",ui-monospace,monospace}
 canvas{position:fixed;inset:0;image-rendering:pixelated}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.solid{background:var(--amber);color:var(--ink);font-weight:600;padding:.6em 1.2em;box-shadow:0 4px 0 #a86f1e}
+.solid{background:var(--amber);color:var(--ink);padding:.45em 1.1em;box-shadow:0 4px 0 #a86f1e}
 .solid:hover{background:#ffd069}
 .solid:active{transform:translateY(4px);box-shadow:none}
 #title{position:fixed;inset:12% 0 auto;text-align:center;padding:0 20px;text-shadow:0 2px 0 #12162c99}
-#title h1{font-size:clamp(52px,9vw,112px);line-height:1;margin:0;font-weight:600}
-#title p{margin:.5em 0 1.3em;font-size:20px}
-#go{display:inline-flex;align-items:center;gap:14px;margin:4px;padding:12px 22px 12px 18px;font-size:24px;background:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 -4px #2c3560,0 12px #12162c66}
+#title h1{font-size:clamp(52px,9vw,112px);line-height:1;margin:0;font-weight:600;font-family:"Pixelify Sans","Jersey 15",monospace}
+#title p{margin:.5em 0 1.1em;font-size:26px}
+#go{display:inline-flex;align-items:center;gap:14px;margin:4px;padding:12px 22px 12px 18px;font-size:30px;background:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 -4px #2c3560,0 12px #12162c66}
 #go svg{width:33px;height:36px;fill:var(--amber)}
 #go:hover{background:var(--paper);color:var(--ink);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),inset 0 -4px #cfc3a4,0 12px #12162c66}
 #go:hover svg{fill:var(--ink);transform:translateY(-3px)}
@@ -39,24 +39,27 @@ button{cursor:pointer;background:none;border:0}
 #bar button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 #bar svg{display:block;width:16px;height:16px;fill:currentColor;shape-rendering:crispEdges}
 #music{color:var(--paper)!important}
-#bar label{color:var(--amber);padding:0 2px 0 8px}
+#bar label{color:var(--dim);padding:0 2px 0 8px}
 #bar select{font:inherit;color:var(--paper);background:var(--ink);border:0;padding:6px 4px;width:136px}
 #bar input{width:64px;margin:0 6px;accent-color:var(--amber)}
 #info{position:fixed;left:18px;top:14px;max-width:min(520px,calc(100vw - 36px));text-shadow:0 1px 0 #12162c,0 0 6px #12162c}
 #info p{margin:0 0 2px}
 #info a{color:inherit}
-#song{font:14px/1.4 system-ui,sans-serif}
-.idle #bar:not(:focus-within){opacity:0}
+#song svg{width:16px;height:16px;margin-right:8px;fill:currentColor;shape-rendering:crispEdges;vertical-align:-2px}
+#song.live svg{animation:bop 1.2s steps(1) infinite}
+@keyframes bop{0%,100%{transform:none}25%{transform:translateY(-2px)}50%{transform:translate(1px,0)}75%{transform:translate(-1px,-2px)}}
+@media(prefers-reduced-motion:reduce){#song.live svg{animation:none}}
+.idle #bar{opacity:0;pointer-events:none}
 @media(max-width:700px){
   #title{top:5%}
   #bar{left:8px;bottom:8px;max-width:calc(100vw - 16px);gap:4px}
 }
 #heard{width:min(560px,calc(100vw - 32px));max-height:min(70vh,640px);background:var(--ink);color:var(--paper);border:4px solid var(--paper);padding:18px 20px}
 #heard::backdrop{background:#0008}
-#heard h2{margin:0 0 10px;font-size:24px}
-#heard ol{list-style:none;margin:0 0 16px;padding:0;font:15px/1.4 system-ui,sans-serif}
+#heard h2{margin:0 0 10px;font-size:32px;font-weight:400}
+#heard ol{list-style:none;margin:0 0 16px;padding:0}
 #heard li{padding:8px 0;border-top:1px solid #3a3e55}
-#heard small{display:block;color:var(--dim);font-size:13px}
+#heard small{display:block;color:var(--dim);font-size:18px}
 #heard a{color:var(--amber)}
 #heard .solid{margin-right:10px}
 #heard .solid:disabled{opacity:.4;cursor:default}
@@ -76,12 +79,12 @@ button{cursor:pointer;background:none;border:0}
 
 <div id="info" hidden>
   <p id="timer"></p>
-  <p id="song"><a id="site" target="_blank" rel="noopener"></a><span id="track" role="status"></span></p>
+  <p id="song"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1z"/></svg><a id="site" target="_blank" rel="noopener"></a><span id="track" role="status"></span></p>
 </div>
 
 <div id="bar" hidden>
   <div><select id="radio" aria-label="Radyo"></select></div>
-  <div><button id="music"><svg viewBox="0 0 8 8" aria-hidden="true"><path/></svg></button><label for="mvol" title="Müzik sesi"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1z"/></svg></label><input id="mvol" title="Müzik sesi" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
+  <div><button id="music"><svg viewBox="0 0 8 8" aria-hidden="true"><path/></svg></button><label for="mvol" title="Müzik sesi"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/></svg></label><input id="mvol" title="Müzik sesi" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
   <div><button id="nature">Hava sesi</button><input id="nvol" type="range" min="0" max="1" step=".02" aria-label="Hava sesi düzeyi"></div>
   <div id="weather" role="group" aria-label="Hava"></div>
   <div id="time" role="group" aria-label="Vakit"></div>
@@ -177,7 +180,9 @@ function startNature(){
   const noise=(sec,fn)=>{const b=ac.createBuffer(2,ac.sampleRate*sec,ac.sampleRate);for(let c=0;c<2;c++)fn(b.getChannelData(c));const n=ac.createBufferSource();n.buffer=b;n.loop=true;n.start();return n};
   const white=d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1};
   const brown=d=>{let v=0;for(let i=0;i<d.length;i++){v=(v+.02*(Math.random()*2-1))/1.02;d[i]=v*3.5}for(let i=0,n=ac.sampleRate/2;i<n;i++){const k=i/n,j=d.length-n+i;d[j]=d[j]*(1-k)+d[0]*k}};
-  const drops=d=>{for(let n=0;n<d.length/ac.sampleRate*38;n++){const a=Math.floor(Math.random()*(d.length-900)),g=Math.random()**2,f=.12+Math.random()*.3;for(let i=0;i<900;i++)d[a+i]+=Math.sin(i*f)*Math.exp(-i/110)*g}};
+  const pink=d=>{let a=0,b=0,c=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;a=.99765*a+w*.099;b=.963*b+w*.2965;c=.57*c+w*1.0527;d[i]=(a+b+c+w*.1848)*.16}};
+  // suya düşen damla: alçak, yumuşak başlayan, hafifçe tizleşen "plup". Kısa ve tiz olursa kızartma gibi çıkıyor.
+  const drops=d=>{const r=ac.sampleRate;for(let n=0;n<d.length/r*9;n++){const L=Math.floor(r*(.03+Math.random()*.05)),a=Math.floor(Math.random()*(d.length-L)),g=.15+Math.random()**3,f=380+Math.random()*620;for(let i=0,ph=0;i<L;i++){const k=i/L;ph+=6.283*f*(1+k*.5)/r;d[a+i]+=Math.sin(ph)*Math.sin(Math.PI*Math.min(1,k*6)/2)*(1-k)**3*g}}};
   const filt=(type,f,Q=.7)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=Q;return n};
   const gain=v=>{const n=ac.createGain();n.gain.value=v;return n};
   const chain=(...n)=>{n.reduce((a,b)=>(a.connect(b),b));return n.at(-1)};
@@ -186,7 +191,8 @@ function startNature(){
   for(const k of ['wave','rain','wind'])gains[k].connect(gains.master);
   gains.master.connect(ac.destination);
   const w=gain(.55);lfo(.11,.3,w.gain);lfo(.067,.14,w.gain);chain(noise(9,brown),filt('lowpass',620),w,gains.wave);
-  const soft=noise(5,white);chain(soft,filt('highpass',900),filt('lowpass',6500),gain(.28),gains.rain);chain(noise(7,drops),filt('highpass',500),gain(.36),gains.rain);
+  const soft=noise(5,white),bed=gain(.62);lfo(.05,.11,bed.gain);lfo(.17,.07,bed.gain);
+  chain(noise(11,pink),filt('highpass',180,.4),filt('lowpass',2900,.3),filt('lowpass',5200,.3),bed,gains.rain);chain(noise(13,drops),gain(.16),gains.rain);
   const bp=filt('bandpass',430,1.6),wg=gain(.5);lfo(.09,190,bp.frequency);lfo(.23,70,bp.frequency);lfo(.13,.3,wg.gain);lfo(.31,.12,wg.gain);chain(soft,bp,wg,gains.wind);
   mix();
 }
@@ -204,6 +210,7 @@ setInterval(()=>{
   const n=Date.now();
   // arka plan sekmesinde sayaç seyrek çalışır ama saat farkı eklenir; 90 sn üstü boşluk bilgisayar uykusudur, sayılmaz
   if(tick){seaTime+=Math.min(n-tick,90000)/1000;tick=n;$('timer').textContent='Denizde: '+fmt(seaTime)}
+  $('song').classList.toggle('live',playing);
   if(!on)return;
   if(audio.currentTime!==pos){pos=audio.currentTime;if(moved<n)moved=n}
   else if(n-moved>20000)fail();                    // yayın sessizce takıldı
@@ -258,7 +265,7 @@ $('radio').onchange=e=>{station=e.target.value;store.set('station',station);dead
 mix();musicBtn();
 let idleTimer;
 function wake(){document.body.classList.remove('idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>document.body.classList.add('idle'),4000)}
-for(const e of ['pointermove','pointerdown','keydown'])addEventListener(e,wake);
+for(const e of ['pointermove','pointerdown','keydown','focusin'])addEventListener(e,wake);
 wake();
 
 /* ---------- Çizim araçları ---------- */
