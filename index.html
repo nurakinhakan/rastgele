@@ -37,6 +37,9 @@ button{cursor:pointer;background:none;border:0}
 #bar button{padding:6px 7px;color:var(--dim)}
 #bar button:hover{color:var(--paper)}
 #bar button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#bar svg{display:block;width:16px;height:16px;fill:currentColor;shape-rendering:crispEdges}
+#music{color:var(--paper)!important}
+#bar label{color:var(--amber);padding:0 2px 0 8px}
 #bar select{font:inherit;color:var(--paper);background:var(--ink);border:0;padding:6px 4px;width:136px}
 #bar input{width:64px;margin:0 6px;accent-color:var(--amber)}
 #info{position:fixed;left:18px;top:14px;max-width:min(520px,calc(100vw - 36px));text-shadow:0 1px 0 #12162c,0 0 6px #12162c}
@@ -78,7 +81,7 @@ button{cursor:pointer;background:none;border:0}
 
 <div id="bar" hidden>
   <div><select id="radio" aria-label="Radyo"></select></div>
-  <div><button id="music"></button><input id="mvol" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
+  <div><button id="music"><svg viewBox="0 0 8 8" aria-hidden="true"><path/></svg></button><label for="mvol" title="Müzik sesi"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1z"/></svg></label><input id="mvol" title="Müzik sesi" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
   <div><button id="nature">Hava sesi</button><input id="nvol" type="range" min="0" max="1" step=".02" aria-label="Hava sesi düzeyi"></div>
   <div id="weather" role="group" aria-label="Hava"></div>
   <div id="time" role="group" aria-label="Vakit"></div>
@@ -115,7 +118,7 @@ function tune(){
   $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';
   syncRadio();musicBtn();
   if(audio.error||audio.src!==url)audio.src=url;   // girişte bağlanmaya başladıysa baştan alma
-  audio.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('track').textContent=': başlatmak için Müzik çal\'a bas'}});
+  audio.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('track').textContent=': başlatmak için çal tuşuna bas'}});
   nowPlaying();
 }
 function stop(){on=playing=false;clearTimeout(retry);audio.pause();audio.removeAttribute('src');audio.load();$('track').textContent=': duraklatıldı';musicBtn()}
@@ -127,7 +130,8 @@ function fail(){ // sıradaki radyoya geç, hepsi susarsa biraz bekleyip baştan
   dead.clear();moved=Infinity;$('track').textContent=': bağlantı yok, birazdan yeniden denenecek';
   clearTimeout(retry);retry=setTimeout(tune,15000);
 }
-function musicBtn(){$('music').textContent=on?'Durdur':'Müzik çal'}
+const ICON={play:'M1 0h1v1h-1zM2 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1z',pause:'M1 0h1v1h-1zM2 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z'};
+function musicBtn(){const b=$('music');b.title=on?'Durdur':'Çal';b.setAttribute('aria-label',on?'Müziği durdur':'Müziği çal');b.querySelector('path').setAttribute('d',on?ICON.pause:ICON.play)}
 async function nowPlaying(){
   if(!on)return;
   const at=station;
