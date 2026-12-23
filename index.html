@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dalgın</title>
 <meta name="description" content="Çalışırken arkada dursun: pixel art bir deniz, bir balıkçı ve lofi.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%231c2850' d='M0 0h8v8H0z'/><path fill='%23e8b33a' d='M3 2h2v2H3z'/><path fill='%23e9e4d4' d='M1 4h6v1H1zM2 5h4v1H2z'/></svg>">
@@ -27,41 +26,21 @@ button{cursor:pointer;background:none;border:0}
 #title p{margin:.5em 0 1.3em;font-size:20px}
 #title .solid{font-size:22px;text-shadow:none}
 #skip{position:fixed;right:20px;bottom:20px;background:#12162ccc;padding:.5em 1em}
-#say{position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);padding:2px 10px;white-space:nowrap;pointer-events:none}
-#bar{max-width:calc(100vw - 450px);position:fixed;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;transition:opacity .6s}
+#say{max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis;position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);padding:2px 10px;white-space:nowrap;pointer-events:none}
+#bar{max-width:calc(100vw - 32px);position:fixed;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;transition:opacity .6s}
 #bar>div{display:flex;flex-wrap:wrap;background:#12162ccc;padding:4px}
 #bar button{padding:6px 10px;color:var(--dim)}
 #bar button:hover{color:var(--paper)}
 #bar button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 #bar span{padding:6px 10px}
+#bar input{width:84px;margin:0 8px;accent-color:var(--amber)}
+#info{position:fixed;left:18px;top:14px;max-width:min(520px,calc(100vw - 36px));text-shadow:0 1px 0 #12162c,0 0 6px #12162c}
+#info p{margin:0 0 2px}
+#info a{color:inherit}
+#song{font:14px/1.4 system-ui,sans-serif}
 .idle #bar:not(:focus-within){opacity:0}
-/* YouTube oynatıcı en az 200x200 olmalı, o yüzden hiçbir halinde gizlenmiyor */
-#phone{position:fixed;right:20px;bottom:16px;width:min(392px,calc(100vw - 24px));max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#1b1d28;border:8px solid #0a0b12;box-shadow:0 0 0 3px #3a3e55,0 10px 40px #0008;animation:up .7s steps(9)}
-@keyframes up{from{transform:translateY(110%)}}
-#phone{font:15px/1.35 system-ui,sans-serif}
-#phone header{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 4px 12px}
-#phone header b::before{content:"";display:inline-block;width:18px;height:12px;margin-right:8px;background:linear-gradient(#fff,#fff) center/6px 6px no-repeat #e33}
-#phone header button{padding:6px 10px;color:var(--dim)}
-#phone form{display:flex;margin:4px 10px 8px;background:#0d0e16}
-#phone input{flex:1;min-width:0;background:none;border:0;padding:8px 10px}
-#phone input::placeholder{color:var(--dim)}
-#phone form button{padding:0 14px;background:#33374c}
-#msg{margin:0;padding:2px 12px 8px;color:var(--amber)}
-#msg:empty{display:none}
-#msg a{color:inherit}
-#screen{height:212px;flex:none;background:#000}
-#screen iframe,#player{display:block;width:100%;height:100%;border:0}
-#list{list-style:none;margin:0;padding:6px;overflow:auto;min-height:0}
-#list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:5px}
-#list button:hover{background:#2a2d3e}
-#list button[aria-current=true]{background:#33374c}
-#list button:disabled{opacity:.4;cursor:default}
-#list img{width:80px;height:45px;object-fit:cover;flex:none;background:#000}
-#list small{display:block;color:var(--dim);font-size:13px}
-#phone.mini form,#phone.mini #list{display:none}
 @media(max-width:700px){
-  #phone{right:12px;bottom:12px}
-  #bar{top:10px;bottom:auto;left:10px;right:10px;max-width:none}
+  #bar{left:8px;bottom:8px;max-width:calc(100vw - 16px);gap:4px}
   #bar button,#bar span{padding:5px 7px}
 }
 </style>
@@ -77,100 +56,124 @@ button{cursor:pointer;background:none;border:0}
 <button id="skip" hidden>Geç</button>
 <div id="say" hidden></div>
 
+<div id="info" hidden>
+  <p id="timer"></p>
+  <p id="song"><a id="site" target="_blank" rel="noopener"></a><span id="track" role="status"></span></p>
+</div>
+
 <div id="bar" hidden>
+  <div id="radio" role="group" aria-label="Radyo"></div>
+  <div><button id="music"></button><input id="mvol" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
+  <div><button id="nature">Hava sesi</button><input id="nvol" type="range" min="0" max="1" step=".02" aria-label="Hava sesi düzeyi"></div>
   <div id="weather" role="group" aria-label="Hava"></div>
   <div id="time" role="group" aria-label="Vakit"></div>
   <div><span id="count">Sepet: 0</span></div>
 </div>
 
-<section id="phone" aria-label="Telefon" hidden>
-  <header><b>YouTube</b><button id="mini">Küçült</button></header>
-  <form id="search">
-    <input id="q" aria-label="Ara ya da YouTube linki yapıştır" placeholder="Ara ya da link yapıştır" autocomplete="off">
-    <button>Ara</button>
-  </form>
-  <p id="msg" role="status"></p>
-  <div id="screen"><div id="player"></div></div>
-  <ul id="list"></ul>
-</section>
+<audio id="audio" preload="none"></audio>
 
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem('dalgin.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('dalgin.'+k,v)}catch{}}};
 
-/* ---------- Telefon ve YouTube ---------- */
-// Canlı yayınların kimliği zamanla değişir; ölen yayın atlanır, son ikisi normal video olduğu için kalıcıdır.
-const STATIONS=[
-  ['rFZHOHl-L8A','Lofi hip hop radio','Lofi Girl, canlı'],
-  ['5yx6BWlEVcY','Chillhop Radio','Chillhop Music, canlı'],
-  ['E2vONfzoyRI','Jazz lofi radio','Lofi Girl, canlı'],
-  ['blAFxjhg62k','Coffee Shop Radio','STEEZYASFUCK, canlı'],
-  ['CwPCy1GLS38','Yağmurlu günler için lofi','Lofi Girl, canlı'],
-  ['JD-kMIpDfnY','Uyku için lofi','Lofi Girl, canlı'],
-  ['lTRiuFIWV54','1 A.M Study Session','Lofi Girl, 1 saat'],
-  ['n61ULEU7CO0','Best of lofi hip hop 2021','Lofi Girl, 6 saat'],
-];
-function ytId(s){
-  let u;try{u=new URL(/^https?:/i.test(s)?s:'https://'+s)}catch{return null}
-  const h=u.hostname.replace(/^(www|m|music)\./,'');
-  const id=h==='youtu.be'?u.pathname.split('/')[1]
-    :h==='youtube.com'?u.searchParams.get('v')||u.pathname.match(/^\/(?:live|shorts|embed)\/([^/]+)/)?.[1]:null;
-  return /^[\w-]{11}$/.test(id||'')?id:null;
-}
-let player,ready=false,want,playing=false;
-const dead=new Set();
-const isStation=id=>STATIONS.some(s=>s[0]===id);
-function play(id){
-  want=id;$('msg').textContent='';
-  document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));
-  if(!window.YT?.Player){window.onYouTubeIframeAPIReady=()=>play(want);return}
-  if(player){if(ready)player.loadVideoById(id);return}
-  player=new YT.Player('player',{videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0},events:{
-    onReady(){ready=true;want===id?player.playVideo():player.loadVideoById(want)},
-    onStateChange(e){
-      playing=e.data===1;
-      if(playing)store.set('station',want);
-      if(e.data===0){player.seekTo(0);player.playVideo()}
-    },
-    onError(){
-      playing=false;
-      if(!isStation(want)){$('msg').textContent='Bu video burada açılmıyor. Başka bir link dene.';return}
-      dead.add(want);
-      const b=document.querySelector(`#list [data-id="${want}"]`);if(b)b.disabled=true;
-      const next=STATIONS.find(s=>!dead.has(s[0]));
-      if(next)play(next[0]);else $('msg').textContent='Yayınlar açılmıyor. Bir YouTube linki yapıştırabilirsin.';
-    }}});
-}
-for(const [id,name,by] of STATIONS){
-  const li=document.createElement('li'),b=document.createElement('button');
-  b.dataset.id=id;b.onclick=()=>play(id);
-  b.innerHTML=`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt=""><span>${name}<small>${by}</small></span>`;
-  li.append(b);$('list').append(li);
-}
-$('search').onsubmit=e=>{
-  e.preventDefault();
-  const q=$('q').value.trim(),id=ytId(q);
-  if(id){play(id);return}
-  if(!q)return;
-  const a=document.createElement('a');
-  a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';
-  a.textContent='YouTube\'da ara';
-  $('msg').replaceChildren(a,', beğendiğinin linkini buraya yapıştır.');
+/* ---------- Radyo ---------- */
+const PV='https://pueblovista.net',CR='https://coderadio-admin-v2.freecodecamp.org';
+// ad, yayın, çalan parça, site
+const STATIONS={
+  code:['Code Radio',CR+'/listen/coderadio/radio.mp3',CR+'/api/nowplaying/coderadio','https://coderadio.freecodecamp.org/'],
+  pueblo:['Pueblo Vista',PV+'/listen/pueblo_vista_fm/standard.mp3',PV+'/api/nowplaying/pueblo_vista_fm','https://pueblo-vista.com/radio/'],
+  ambient:['Pueblo Vista Ambient',PV+'/listen/pv_ambient_fm/standard.mp3',PV+'/api/nowplaying/pv_ambient_fm','https://pueblo-vista.com/radio/'],
 };
-function setMini(on){$('phone').classList.toggle('mini',on);$('mini').textContent=on?'Büyüt':'Küçült'}
-$('mini').onclick=()=>setMini(!$('phone').classList.contains('mini'));
+const audio=$('audio'),dead=new Set();
+let station=Object.hasOwn(STATIONS,store.get('station')??'')?store.get('station'):'code';
+let on=false,playing=false,track='',moved=0,pos=0,retry,syncRadio=()=>{};
+function tune(){
+  on=true;clearTimeout(retry);moved=Date.now();track='';
+  const [name,url,,site]=STATIONS[station];
+  $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';
+  syncRadio();musicBtn();
+  audio.src=url;
+  audio.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('track').textContent=': başlatmak için Müzik çal\'a bas'}});
+  nowPlaying();
+}
+function stop(){on=playing=false;clearTimeout(retry);audio.pause();audio.removeAttribute('src');audio.load();$('track').textContent=': duraklatıldı';musicBtn()}
+function fail(){ // sıradaki radyoya geç, hepsi susarsa biraz bekleyip baştan dene
+  if(!on)return;
+  playing=false;dead.add(station);
+  const next=Object.keys(STATIONS).find(k=>!dead.has(k));
+  if(next){station=next;tune();return}
+  dead.clear();moved=Infinity;$('track').textContent=': bağlantı yok, birazdan yeniden denenecek';
+  clearTimeout(retry);retry=setTimeout(tune,15000);
+}
+function musicBtn(){$('music').textContent=on?'Müziği durdur':'Müzik çal'}
+async function nowPlaying(){
+  if(!on)return;
+  const at=station;
+  try{
+    const song=(await(await fetch(STATIONS[at][2])).json()).now_playing.song,t=[song.artist,song.title].filter(Boolean).join(' - ');
+    if(on&&playing&&at===station&&t&&t!==track){track=t;$('track').textContent=': '+t;bubble('♪ '+t,8)}
+  }catch{if(playing&&!track)$('track').textContent=''}  // parça adı süs, müzik onsuz da çalar
+}
+audio.onplaying=()=>{playing=true;moved=Date.now();dead.clear();if(!track)$('track').textContent='';nowPlaying()};
+audio.onwaiting=()=>{playing=false};
+audio.onerror=audio.onended=fail;
+$('music').onclick=()=>on?stop():tune();
+setInterval(nowPlaying,20000);
+
+/* ---------- Hava sesleri: dosya yok, gürültüden üretilir ---------- */
+let ac,gains,natureOn=store.get('nature')!=='0';
+const vol=(k,d)=>{const v=parseFloat(store.get(k));return v>=0&&v<=1?v:d};
+$('mvol').value=audio.volume=vol('mvol',.7);$('nvol').value=vol('nvol',.6);
+$('mvol').oninput=e=>{audio.volume=e.target.value;store.set('mvol',e.target.value)};
+$('nvol').oninput=e=>{store.set('nvol',e.target.value);mix()};
+$('nature').onclick=()=>{natureOn=!natureOn;store.set('nature',natureOn?'1':'0');mix()};
+function startNature(){
+  if(ac||!window.AudioContext)return;
+  ac=new AudioContext();
+  const noise=(sec,fn)=>{const b=ac.createBuffer(2,ac.sampleRate*sec,ac.sampleRate);for(let c=0;c<2;c++)fn(b.getChannelData(c));const n=ac.createBufferSource();n.buffer=b;n.loop=true;n.start();return n};
+  const white=d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1};
+  const brown=d=>{let v=0;for(let i=0;i<d.length;i++){v=(v+.02*(Math.random()*2-1))/1.02;d[i]=v*3.5}for(let i=0,n=ac.sampleRate/2;i<n;i++){const k=i/n,j=d.length-n+i;d[j]=d[j]*(1-k)+d[0]*k}};
+  const drops=d=>{for(let n=0;n<d.length/ac.sampleRate*38;n++){const a=Math.floor(Math.random()*(d.length-900)),g=Math.random()**2,f=.12+Math.random()*.3;for(let i=0;i<900;i++)d[a+i]+=Math.sin(i*f)*Math.exp(-i/110)*g}};
+  const filt=(type,f,Q=.7)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=Q;return n};
+  const gain=v=>{const n=ac.createGain();n.gain.value=v;return n};
+  const chain=(...n)=>{n.reduce((a,b)=>(a.connect(b),b));return n.at(-1)};
+  const lfo=(f,amt,param)=>{const o=ac.createOscillator(),g=gain(amt);o.frequency.value=f;o.connect(g).connect(param);o.start()};
+  gains={master:gain(0),wave:gain(0),rain:gain(0),wind:gain(0)};
+  for(const k of ['wave','rain','wind'])gains[k].connect(gains.master);
+  gains.master.connect(ac.destination);
+  const w=gain(.55);lfo(.11,.3,w.gain);lfo(.067,.14,w.gain);chain(noise(9,brown),filt('lowpass',620),w,gains.wave);
+  const soft=noise(5,white);chain(soft,filt('highpass',900),filt('lowpass',6500),gain(.28),gains.rain);chain(noise(7,drops),filt('highpass',500),gain(.36),gains.rain);
+  const bp=filt('bandpass',430,1.6),wg=gain(.5);lfo(.09,190,bp.frequency);lfo(.23,70,bp.frequency);lfo(.13,.3,wg.gain);lfo(.31,.12,wg.gain);chain(soft,bp,wg,gains.wind);
+  mix();
+}
+function mix(){
+  $('nature').setAttribute('aria-pressed',natureOn);
+  if(!ac)return;
+  const [,rain,wind]=WEATHER[weather],set=(k,v)=>gains[k].gain.setTargetAtTime(v,ac.currentTime,k==='master'?.15:1.4);
+  set('master',natureOn?$('nvol').value**1.5:0);set('wave',.45+wind*.5);set('rain',rain);set('wind',wind*.9);
+}
+
+/* ---------- Süre ve balon ---------- */
+const fmt=s=>{const m=Math.floor(s/60);return m<60?m+' dk':Math.floor(m/60)+' sa '+m%60+' dk'};
+let seaTime=0,tick=0;
+setInterval(()=>{
+  const n=Date.now();
+  // arka plan sekmesinde sayaç seyrek çalışır ama saat farkı eklenir; 90 sn üstü boşluk bilgisayar uykusudur, sayılmaz
+  if(tick){seaTime+=Math.min(n-tick,90000)/1000;tick=n;$('timer').textContent='Denizde: '+fmt(seaTime)}
+  if(!on)return;
+  if(audio.currentTime!==pos){pos=audio.currentTime;if(moved<n)moved=n}
+  else if(n-moved>20000)fail();                    // yayın sessizce takıldı
+},1000);
+let talk='',talkEnd=0;
+function bubble(t,sec){talk=t;talkEnd=clock+sec}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function openPhone(){
-  $('phone').hidden=false;$('bar').hidden=false;$('list').hidden=true;
-  await sleep(1000);
-  for(const ch of 'lofi'){$('q').value+=ch;await sleep(230)}
-  await sleep(350);
-  $('list').hidden=false;$('q').value='';
-  const last=store.get('station');
-  if(!want)play(/^[\w-]{11}$/.test(last||'')?last:STATIONS[0][0]);
-  await sleep(6000);
-  if(playing&&!$('phone').contains(document.activeElement)&&!$('phone').matches(':hover'))setMini(true);
+async function openPhone(){ // adam telefonundan radyoyu açar
+  $('bar').hidden=false;wake();
+  await sleep(900);
+  for(let i=1;i<=4;i++){bubble('lofi'.slice(0,i)+'_',3);await sleep(260)}
+  await sleep(500);
+  if(!on)tune();
 }
 
 /* ---------- Hava ve vakit ---------- */
@@ -201,10 +204,12 @@ function group(el,opts,get,set){
     b.onclick=()=>{set(k);sync()};b.dataset.k=k;el.append(b);
   }
   const sync=()=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===get()));
-  sync();
+  sync();return sync;
 }
-group($('weather'),WEATHER,()=>weather,k=>{weather=k;store.set('weather',k)});
+group($('weather'),WEATHER,()=>weather,k=>{weather=k;store.set('weather',k);mix()});
 group($('time'),TIMES,()=>time,k=>{time=k;store.set('time',k)});
+syncRadio=group($('radio'),STATIONS,()=>station,k=>{station=k;store.set('station',k);dead.clear();tune()});
+mix();musicBtn();
 let idleTimer;
 function wake(){document.body.classList.remove('idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>document.body.classList.add('idle'),4000)}
 for(const e of ['pointermove','pointerdown','keydown'])addEventListener(e,wake);
@@ -219,7 +224,7 @@ function resize(){
   S=Math.max(2,Math.floor(Math.min(innerHeight/180,innerWidth/200)));
   W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);
   const tall=H>W;
-  hor=Math.round(H*(tall?.3:.52));wl=hor+Math.round(tall?H*.13:H*.25);boatX=Math.max(66,Math.round(W*.36));
+  hor=Math.round(H*(tall?.3:.52));wl=hor+Math.round(tall?H*.13:H*.25);boatX=Math.max(66,Math.round(W*.4));
   for(const g of [main,bg,fg,cl]){g.canvas.width=W;g.canvas.height=H}
   cv.style.width=W*S+'px';cv.style.height=H*S+'px';
   img=bg.createImageData(W,H);frame=0;
@@ -397,7 +402,7 @@ function next(){
   setAct({bite:'reel',reel:'lift',lift:'hold',hold:'toss',toss:'cast'}[act]);
 }
 const ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
-$('go').onclick=()=>{mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
+$('go').onclick=()=>{startNature();tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
 $('skip').onclick=()=>{mode='sea';cam=W+300;setAct('cast');at=dur-.05;$('skip').hidden=true};
 
 function update(dt){
@@ -506,9 +511,9 @@ function draw(t){
   if(act==='bite'){px(main,'#ffd34d',mx,my-33,2,5);px(main,'#ffd34d',mx,my-26,2,2)}
   drawWeather(t,fogC);
 
-  const say=act==='hold'&&mode==='sea';
-  $('say').hidden=!say;
-  if(say){$('say').textContent=item==='çizme'?'Eski bir çizme…':item[0].toLocaleUpperCase('tr')+item.slice(1)+'!';$('say').style.transform=`translate(${(boatX+18)*S}px,${(wl-56)*S}px)`}
+  const fish=act==='hold'&&mode==='sea',text=fish?(item==='çizme'?'Eski bir çizme…':item[0].toLocaleUpperCase('tr')+item.slice(1)+'!'):clock<talkEnd?talk:'';
+  $('say').hidden=!text;
+  if(text){const e=$('say');if(e.textContent!==text)e.textContent=text;e.style.transform=`translate(${Math.max(8,Math.min((boatX+(fish?18:4))*S,innerWidth-e.offsetWidth-8))}px,${(wl-58)*S}px)`}
 }
 function drawWeather(t,fogC){
   const [rain,wind,fog,snow]=wx,g=main;
@@ -546,6 +551,5 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 </script>
-<script src="https://www.youtube.com/iframe_api" async onerror="$('msg').textContent='YouTube\'a ulaşılamıyor.'"></script>
 </body>
 </html>

@@ -5,6 +5,6 @@
 Canlı: https://nurakinhakan.github.io/dalgin/
 
 - Hava: açık, yağmurlu, rüzgârlı, sisli, karlı. Vakit: döngü, gündüz, akşam, gece.
-- Başka bir şey dinlemek için telefona YouTube linki yapıştır.
-- Tek dosya: `index.html`. Yayın listesi dosyadaki `STATIONS` dizisinde.
-- Yerelde açmak için `python -m http.server` (YouTube `file://` üzerinden çalışmaz). Test: `node test.mjs`.
+- Müzik: [Code Radio](https://coderadio.freecodecamp.org/) ve [Pueblo Vista Radio](https://pueblo-vista.com/radio/). Yayınlar onlara ait, site sadece doğrudan çalar.
+- Hava sesleri tarayıcıda üretilir, ses dosyası yok.
+- Tek dosya: `index.html`. Radyo listesi dosyadaki `STATIONS` içinde. Test: `node test.mjs` (radyoların ayakta olduğunu da kontrol eder).

@@ -1,11 +1,17 @@
-// node test.mjs : YouTube link ayrıştırıcısının kontrolü
+// node test.mjs : süre biçimi ve radyoların ayakta olup olmadığı
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-const src = readFileSync(new URL('index.html', import.meta.url), 'utf8').match(/function ytId[\s\S]*?\n}/)[0];
-const ytId = new Function(src + ';return ytId')();
-const id = 'rFZHOHl-L8A';
-for (const ok of [`https://www.youtube.com/watch?v=${id}`, `https://youtu.be/${id}?t=5`, `youtube.com/live/${id}?si=x`,
-  `https://m.youtube.com/watch?list=PL1&v=${id}`, `https://music.youtube.com/watch?v=${id}`]) assert.equal(ytId(ok), id, ok);
-for (const bad of ['', 'lofi', 'lofi hip hop', 'christmaslo', `https://evil.com/watch?v=${id}`, 'https://youtube.com/watch?v="><img', 'https://youtube.com/playlist?list=PL1'])
-  assert.equal(ytId(bad), null, bad);
+const html = readFileSync(new URL('index.html', import.meta.url), 'utf8');
+const get = (re, name) => new Function(html.match(re)[0] + `;return ${name}`)();
+const fmt = get(/const fmt=.*/, 'fmt');
+assert.deepEqual([0, 59, 60, 3599, 3600, 5040, 90000].map(fmt), ['0 dk', '0 dk', '1 dk', '59 dk', '1 sa 0 dk', '1 sa 24 dk', '25 sa 0 dk']);
+await Promise.all(Object.values(get(/const PV=[\s\S]*?\n};/, 'STATIONS')).map(async ([name, url, api]) => {
+  const signal = AbortSignal.timeout(15000), headers = { Origin: 'https://nurakinhakan.github.io' };
+  const s = await fetch(url, { signal, headers });
+  assert(s.ok && s.headers.get('content-type').startsWith('audio/'), name);
+  await s.body.cancel();
+  const a = await fetch(api, { signal, headers });
+  assert(a.headers.get('access-control-allow-origin'), name + ' CORS');
+  console.log(name, '|', (await a.json()).now_playing.song.text);
+}));
 console.log('tamam');
