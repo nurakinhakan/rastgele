@@ -64,17 +64,24 @@ button{cursor:pointer;background:none;border:0}
   #bar button{min-width:40px}
   #bar button svg{margin:auto}
   #bar input{height:44px}
-  /* gizliyken dokunuş sadece menüyü açsın, altındaki tuşa basmasın */
-  #bar{transition:opacity .6s,visibility 0s .4s}
-  .idle #bar{visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 }
 @media(max-width:700px){
   #title{top:calc(5% + env(safe-area-inset-top))}
-  #bar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:none;gap:4px;flex-wrap:wrap}
-  #bar>div{flex:1 1 auto}
-  #bar>div:last-child{order:-1}
-  #bar button,#bar select,#bar input{flex:1 1 auto}
-  #bar #music{flex:none}
+}
+#menu{display:none}
+/* telefon: iki küçük tuş, gerisi Menü'ye basınca açılan panelde */
+@media(max-width:700px),(pointer:coarse){
+  #bar{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));padding:0;overflow:visible}
+  #bar #menu{display:block;color:var(--paper);padding:6px 14px}
+  #bar #music{min-width:48px}
+  .idle #bar:not(.open){opacity:.55;pointer-events:auto}
+  #bar:not(.open)>div:not(.keep),#bar:not(.open) .keep>:not(button){display:none}
+  #bar.open{right:calc(12px + env(safe-area-inset-right));max-width:none;flex-wrap:wrap;opacity:1;pointer-events:auto}
+  #bar.open>div{flex:1 1 auto;background:#12162cf2}
+  #bar.open button:not(#music),#bar.open select,#bar.open input{flex:1 1 auto}
+}
+@media(max-width:700px){
+  #bar.open>div:has(input:not([hidden])){flex-basis:100%}   /* Dinlediklerim ile Kapat aynı satırda kalsın, panel adamı örtmesin */
 }
 #heard{width:min(560px,calc(100vw - 32px));max-height:min(70vh,640px);background:var(--ink);color:var(--paper);border:4px solid var(--paper);padding:18px 20px}
 #heard::backdrop{background:#0008}
@@ -106,11 +113,12 @@ button{cursor:pointer;background:none;border:0}
 
 <div id="bar" hidden>
   <div><select id="radio" aria-label="Radyo"></select></div>
-  <div><button id="music"><svg viewBox="0 0 8 8" aria-hidden="true"><path/></svg></button><label for="mvol" title="Müzik sesi"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/></svg></label><input id="mvol" title="Müzik sesi" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
+  <div class="keep"><button id="music"><svg viewBox="0 0 8 8" aria-hidden="true"><path/></svg></button><label for="mvol" title="Müzik sesi"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1z"/></svg></label><input id="mvol" title="Müzik sesi" type="range" min="0" max="1" step=".02" aria-label="Müzik sesi"></div>
   <div><button id="nature">Hava sesi</button><input id="nvol" type="range" min="0" max="1" step=".02" aria-label="Hava sesi düzeyi"></div>
   <div id="weather" role="group" aria-label="Hava"></div>
   <div id="time" role="group" aria-label="Vakit"></div>
   <div><button id="open">Dinlediklerim</button></div>
+  <div class="keep"><button id="menu" aria-expanded="false" aria-controls="bar">Menü</button></div>
 </div>
 
 <dialog id="heard" aria-labelledby="heardT">
@@ -295,6 +303,9 @@ for(const k in STATIONS)$('radio').add(new Option(STATIONS[k][0],k));
 $('radio').onchange=e=>{station=e.target.value;store.set('station',station);dead.clear();tune()};
 (syncRadio=()=>{$('radio').value=station})();
 mix();musicBtn();
+function menu(o){$('bar').classList.toggle('open',o);$('menu').textContent=o?'Kapat':'Menü';$('menu').setAttribute('aria-expanded',o)}
+$('menu').onclick=()=>menu(!$('bar').classList.contains('open'));
+$('c').addEventListener('click',()=>menu(false));       // manzaraya dokununca kapanır
 let idleTimer;
 function wake(){document.body.classList.remove('idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>document.body.classList.add('idle'),4000)}
 for(const e of ['pointermove','pointerdown','keydown','focusin'])addEventListener(e,wake);
