@@ -153,7 +153,7 @@ let on=false,playing=false,track='',moved=0,pos=0,retry,syncRadio=()=>{};
 function tune(){
   on=true;clearTimeout(retry);moved=Date.now();track='';
   const [name,url,,site]=STATIONS[station];
-  $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';lockScreen('Rastgele');
+  $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';lockScreen();
   syncRadio();musicBtn();
   if(audio.error||audio.src!==url)audio.src=url;   // girişte bağlanmaya başladıysa baştan alma
   audio.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('track').textContent=': başlatmak için çal tuşuna bas'}});
@@ -171,14 +171,18 @@ function fail(){ // sıradaki radyoya geç, hepsi susarsa biraz bekleyip baştan
 const ICON={play:'M1 0h1v1h-1zM2 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1z',pause:'M1 0h1v1h-1zM2 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z'};
 audio.onpause=()=>{if(on&&audio.paused&&!audio.ended)stop()};   // arama, kulaklık çıkması, kilit ekranı: takıldı sanıp kanal değiştirme
 if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',()=>tune());navigator.mediaSession.setActionHandler('pause',()=>stop())}
-function lockScreen(title){if(window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title,artist:STATIONS[station][0],album:'Rastgele',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
+function lockScreen(){ // kilit ekranındaki oynatıcı: parça adı ve sahnenin o anki resmi
+  if(!window.MediaMetadata||!navigator.mediaSession)return;
+  if(document.hidden)catchUp();
+  navigator.mediaSession.metadata=new MediaMetadata({title:track||'Rastgele',artist:STATIONS[station][0],album:'Rastgele',artwork:[{src:snapshot(),sizes:'512x512',type:'image/png'}]});
+}
 function musicBtn(){const b=$('music');b.title=on?'Durdur':'Çal';b.setAttribute('aria-label',on?'Müziği durdur':'Müziği çal');b.querySelector('path').setAttribute('d',on?ICON.pause:ICON.play)}
 async function nowPlaying(){
   if(!on)return;
   const at=station;
   try{
     const song=(await(await fetch(STATIONS[at][2])).json()).now_playing.song,t=[song.artist,song.title].filter(Boolean).join(' - ');
-    if(on&&playing&&at===station&&t&&t!==track){track=t;$('track').textContent=': '+t;lockScreen(t);bubble('♪ '+t,8);note(t)}
+    if(on&&playing&&at===station&&t&&t!==track){track=t;$('track').textContent=': '+t;lockScreen();bubble('♪ '+t,8);note(t)}
   }catch{if(playing&&!track)$('track').textContent=''}  // parça adı süs, müzik onsuz da çalar
 }
 audio.onplaying=()=>{playing=true;moved=Date.now();dead.clear();if(!track)$('track').textContent='';nowPlaying()};
@@ -242,7 +246,7 @@ function startNature(){
 // telefonda ekran sönmesin; arka plandan dönünce ekran kilidi ve hava sesi geri gelsin
 const awake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
 const revive=()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode!=='title'){awake();revive()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)lockScreen();if(!document.hidden&&mode!=='title'){awake();revive()}});
 addEventListener('pointerup',revive);
 function mix(){
   $('nature').setAttribute('aria-pressed',natureOn);
@@ -859,6 +863,16 @@ function drawWeather(t,fogC){
   g.globalAlpha=1;
 }
 let last=0,clock=0;
+function catchUp(){ // ekran kapalıyken çizim durur: geçen süreyi (en çok 10 dk) sar ki resim hep aynı kalmasın
+  const now=performance.now(),sec=Math.min(600,(now-last)/1000);last=now;clock+=sec;
+  for(let i=0;i<sec*10;i++)update(.1);
+  for(let i=0;i<12;i++)draw(clock);                // kollar yeni poza otursun
+}
+function snapshot(){ // adamın çevresinden kare kesit
+  const g=layer(),q=Math.min(108,W,H),x=Math.max(0,Math.min(W-q,boatX-50)),y=Math.max(0,Math.min(H-q,wl-76));
+  g.canvas.width=g.canvas.height=512;g.imageSmoothingEnabled=false;g.drawImage(cv,x,y,q,q,0,0,512,512);
+  return g.canvas.toDataURL();
+}
 function loop(now){
   requestAnimationFrame(loop);
   if(now-last<31)return;                           // ~30 fps, gün boyu açık kalacak
