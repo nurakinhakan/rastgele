@@ -2,6 +2,8 @@
 
 Çalışırken arkada duran pixel art bir deniz: adam teknesine atlar, açılır, oltasını atar, telefonundan lofi açar. Arada balık tutup sepetine koyar, bazen çöp çıkarır. Çok nadiren yunus, köpekbalığı ya da balina geçer.
 
+İkinci sahne dağda: aynı adam ateş başında kitap okur, ateşe odun atar, çay içer, uyuklar. Arada kayan yıldız, baykuş ya da tilki gelir.
+
 Canlı: https://nurakinhakan.github.io/rastgele/
 
 - Hava: açık, yağmurlu, rüzgârlı, sisli, karlı. Vakit: döngü, gündüz, akşam, gece.

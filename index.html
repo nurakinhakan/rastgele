@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Rastgele</title>
-<meta name="description" content="Çalışırken arkada dursun: pixel art bir deniz, bir balıkçı ve lofi.">
+<meta name="description" content="Çalışırken arkada dursun: denizde balık tutan ya da dağda kitap okuyan bir adam ve lofi.">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -30,12 +30,12 @@ button{cursor:pointer;background:none;border:0}
 #title{position:fixed;inset:12% 0 auto;text-align:center;padding:0 20px;text-shadow:0 2px 0 #12162c99}
 #title h1{font-size:clamp(52px,9vw,112px);line-height:1;margin:0;font-weight:600;font-family:"Pixelify Sans","Jersey 15",monospace}
 #title p{margin:.5em 0 1.1em;font-size:26px}
-#go{display:inline-flex;align-items:center;gap:14px;margin:4px;padding:12px 22px 12px 18px;font-size:30px;background:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 -4px #2c3560,0 12px #12162c66}
-#go svg{width:33px;height:36px;fill:var(--amber)}
-#go:hover{background:var(--paper);color:var(--ink);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),inset 0 -4px #cfc3a4,0 12px #12162c66}
-#go:hover svg{fill:var(--ink);transform:translateY(-3px)}
-#go:active{transform:translateY(4px)}
-#go:focus-visible{outline-offset:8px}
+.go{display:inline-flex;align-items:center;gap:14px;margin:4px 12px;padding:12px 22px 12px 18px;font-size:30px;background:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 -4px #2c3560,0 12px #12162c66}
+.go svg{width:33px;height:36px;fill:var(--amber)}
+.go:hover{background:var(--paper);color:var(--ink);box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),inset 0 -4px #cfc3a4,0 12px #12162c66}
+.go:hover svg{fill:var(--ink);transform:translateY(-3px)}
+.go:active{transform:translateY(4px)}
+.go:focus-visible{outline-offset:8px}
 #skip{position:fixed;right:20px;bottom:20px;background:#12162ccc;padding:.5em 1em}
 #say{max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis;position:fixed;left:0;top:0;background:var(--paper);color:var(--ink);padding:2px 10px;white-space:nowrap;pointer-events:none}
 #bar{max-width:calc(100vw - 32px);position:fixed;left:16px;bottom:16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;padding:3px;transition:opacity .6s}
@@ -66,7 +66,10 @@ button{cursor:pointer;background:none;border:0}
   #bar input{height:44px}
 }
 @media(max-width:700px){
-  #title{top:calc(5% + env(safe-area-inset-top))}
+  #title{top:calc(5% + env(safe-area-inset-top));padding:0 4px}
+  #title p{font-size:22px}
+  .go{font-size:24px;gap:8px;padding:10px 11px 10px 9px;margin:4px 7px}
+  .go svg{width:22px;height:24px}
 }
 #menu{display:none}
 /* telefon: iki küçük tuş, gerisi Menü'ye basınca açılan panelde */
@@ -100,8 +103,9 @@ button{cursor:pointer;background:none;border:0}
 
 <main id="title">
   <h1>Rastgele</h1>
-  <p>Sen çalış, o balık tutsun.</p>
-  <button id="go"><svg viewBox="0 0 11 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1z"/></svg>Demir al</button>
+  <p>Sen çalış, o balık tutsun ya da kitap okusun.</p>
+  <button class="go" id="go"><svg viewBox="0 0 11 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1z"/></svg>Balığa çık</button>
+  <button class="go" id="goDag"><svg viewBox="0 0 11 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v2h1v1h1v2h1v-1h1v3h1v3h-1v1h-1v1h-7v-1h-1v-1h-1v-3h1v-2h1v1h1v-2h1v-2h1zM5 6v1h-1v1h-1v2h1v1h3v-1h1v-2h-1v-1h-1v-1z" fill-rule="evenodd"/></svg>Dağa çık</button>
 </main>
 <button id="skip" hidden>Geç</button>
 <div id="say" hidden></div>
@@ -118,6 +122,7 @@ button{cursor:pointer;background:none;border:0}
   <div id="weather" role="group" aria-label="Hava"></div>
   <div id="time" role="group" aria-label="Vakit"></div>
   <div><button id="open">Dinlediklerim</button></div>
+  <div><button id="place"></button></div>
   <div class="keep"><button id="menu" aria-expanded="false" aria-controls="bar">Menü</button></div>
 </div>
 
@@ -222,10 +227,13 @@ function startNature(){
   const gain=v=>{const n=ac.createGain();n.gain.value=v;return n};
   const chain=(...n)=>{n.reduce((a,b)=>(a.connect(b),b));return n.at(-1)};
   const lfo=(f,amt,param)=>{const o=ac.createOscillator(),g=gain(amt);o.frequency.value=f;o.connect(g).connect(param);o.start()};
-  gains={master:gain(0),wave:gain(0),rain:gain(0),wind:gain(0)};
-  for(const k of ['wave','rain','wind'])gains[k].connect(gains.master);
+  gains={master:gain(0),wave:gain(0),fire:gain(0),rain:gain(0),wind:gain(0)};
+  for(const k of ['wave','fire','rain','wind'])gains[k].connect(gains.master);
   gains.master.connect(ac.destination);
   const w=gain(.55);lfo(.11,.3,w.gain);lfo(.067,.14,w.gain);chain(noise(9,brown),filt('lowpass',620),w,gains.wave);
+  // ateş: alçak uğultu ve seyrek çıtırtı
+  const pops=d=>{const r=ac.sampleRate;for(let n=0;n<d.length/r*7;n++){const L=Math.floor(r*(.004+Math.random()*.022)),a=Math.floor(Math.random()*(d.length-L)),g=.12+Math.random()**4;for(let i=0;i<L;i++)d[a+i]+=(Math.random()*2-1)*(1-i/L)**3*g}};
+  const fb=gain(.5);lfo(.4,.12,fb.gain);chain(noise(7,brown),filt('lowpass',340),fb,gains.fire);chain(noise(17,pops),filt('bandpass',1700,.5),gain(.75),gains.fire);
   const soft=noise(5,white),bed=gain(.62);lfo(.05,.11,bed.gain);lfo(.17,.07,bed.gain);
   chain(noise(11,pink),filt('highpass',180,.4),filt('lowpass',2900,.3),filt('lowpass',5200,.3),bed,gains.rain);chain(noise(13,drops),gain(.16),gains.rain);
   const bp=filt('bandpass',430,1.6),wg=gain(.5);lfo(.09,190,bp.frequency);lfo(.23,70,bp.frequency);lfo(.13,.3,wg.gain);lfo(.31,.12,wg.gain);chain(soft,bp,wg,gains.wind);
@@ -240,16 +248,17 @@ function mix(){
   $('nature').setAttribute('aria-pressed',natureOn);
   if(!ac)return;
   const [,rain,wind]=WEATHER[weather],set=(k,v)=>gains[k].gain.setTargetAtTime(v,ac.currentTime,k==='master'?.15:1.4);
-  set('master',natureOn?$('nvol').value**1.5:0);set('wave',.45+wind*.5);set('rain',rain);set('wind',wind*.9);
+  set('master',natureOn?$('nvol').value**1.5:0);const dag=place==='dag';set('wave',dag?0:.45+wind*.5);set('fire',dag&&lit?.7:0);set('rain',rain);set('wind',Math.max(wind*.9,dag?.1:0));
 }
 
 /* ---------- Süre ve balon ---------- */
 const fmt=s=>{const m=Math.floor(s/60);return m<60?m+' dk':Math.floor(m/60)+' sa '+m%60+' dk'};
-let seaTime=0,tick=0;
+let seaTime=0,tick=0,place='deniz',lit=0;              // lit: ateşin boyu
+const timer=()=>$('timer').textContent=(place==='dag'?'Dağda: ':'Denizde: ')+fmt(seaTime);
 setInterval(()=>{
   const n=Date.now();
   // arka plan sekmesinde sayaç seyrek çalışır ama saat farkı eklenir; 90 sn üstü boşluk bilgisayar uykusudur, sayılmaz
-  if(tick){seaTime+=Math.min(n-tick,90000)/1000;tick=n;$('timer').textContent='Denizde: '+fmt(seaTime)}
+  if(tick){seaTime+=Math.min(n-tick,90000)/1000;tick=n;timer()}
   $('song').classList.toggle('live',playing);
   if(!on)return;
   if(audio.currentTime!==pos){pos=audio.currentTime;if(moved<n)moved=n}
@@ -314,14 +323,14 @@ wake();
 /* ---------- Çizim araçları ---------- */
 const cv=$('c'),main=cv.getContext('2d');
 const layer=()=>document.createElement('canvas').getContext('2d');
-const bg=layer(),fg=layer(),cl=layer();
+const bg=layer(),fg=layer(),cl=layer(),land=layer();
 let S,W,H,hor,wl,boatX,img;
 function resize(){
   S=Math.max(2,Math.floor(Math.min(innerHeight/180,innerWidth/200)));
   W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);
   const tall=H>W;
   hor=Math.round(H*(tall?.3:.52));wl=hor+Math.round(tall?H*.13:H*.25);boatX=Math.max(66,Math.round(W*.4));
-  for(const g of [main,bg,fg,cl]){g.canvas.width=W;g.canvas.height=H}
+  for(const g of [main,bg,fg,cl,land]){g.canvas.width=W;g.canvas.height=H}
   cv.style.width=W*S+'px';cv.style.height=H*S+'px';
   img=bg.createImageData(W,H);frame=0;
 }
@@ -349,14 +358,14 @@ const mod=(a,b)=>((a%b)+b)%b;
 const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16);
 
 function paintBg(){
-  const d=new Uint32Array(img.data.buffer),[a,b,c,s1,s2]=[0,1,2,3,4].map(col);
+  const d=new Uint32Array(img.data.buffer),dag=place==='dag',hz=dag?wl-8:hor,[a,b,c]=[0,1,2].map(col),[s1,s2]=dag?[earth('#64874a'),earth('#22372d')]:[3,4].map(col);
   const ramp=(f,n)=>Array.from({length:n+1},(_,i)=>{const v=f(i/n);return (255<<24|R(v[2])<<16|R(v[1])<<8|R(v[0]))>>>0});
   const sky=ramp(k=>k<.55?mixV(a,b,k/.55):mixV(b,c,(k-.55)/.45),11),sea=ramp(k=>mixV(s1,s2,k),7);
   for(let y=0;y<H;y++){
-    const up=y<hor,r=up?sky:sea,v=(up?y/hor:Math.sqrt((y-hor)/(H-hor)))*(r.length-1);
+    const up=y<hz,r=up?sky:sea,v=(up?y/hz:Math.sqrt((y-hz)/(H-hz)))*(r.length-1);
     for(let x=0;x<W;x++)d[y*W+x]=r[Math.min(r.length-1,Math.floor(v+BAYER[(y&3)*4+(x&3)]))];
   }
-  bg.putImageData(img,0,0);
+  bg.putImageData(img,0,0);if(dag)paintLand();
 }
 
 /* ---------- Sahne parçaları ---------- */
@@ -373,7 +382,7 @@ function drawSky(t){
     for(let i=0;i<70;i++){const tw=.5+.5*Math.sin(t*(.5+hash(i))+i);main.globalAlpha=night*dim*(.25+.75*tw);px(main,'#e8ecff',hash(i+50)*W,hash(i+150)*hor*.85)}
     main.globalAlpha=1;
   }
-  main.save();main.beginPath();main.rect(0,0,W,hor);main.clip();main.globalAlpha=dim;
+  main.save();main.beginPath();main.rect(0,0,W,place==='dag'?wl:hor);main.clip();main.globalAlpha=dim;
   if(sy<hor+12){glow(main,sx,sy,26,'#ffb060',.45);disc(main,'#ffe7a8',sx,sy,8)}
   if(my<hor+10){glow(main,sx,my,20,'#8fa6e8',.35);disc(main,'#f2efdc',sx,my,6);disc(main,'#d8d5c6',sx-2,my-1,1);px(main,'#d8d5c6',sx+2,my+2,2,2)}
   main.restore();
@@ -516,13 +525,152 @@ function drawGull(x,y,fly,t){
   px(g,'#f3f3ef',x-3,y-6,6,4);px(g,'#aeb5c4',x-1,y-6,6,3);px(g,'#f3f3ef',x-4,y-9,3,4);px(g,'#22202a',x-3,y-8);px(g,'#e0a030',x-6,y-8,2,1);px(g,'#e0a030',x-1,y-2,1,2);px(g,'#e0a030',x+1,y-2,1,2);
 }
 
+/* ---------- Dağ sahnesi ---------- */
+const tint=c=>mixV(mixV(hex(c),[150,155,165],wx[5]*.35),col(5),cur[18]);
+const earth=c=>mixV(tint(c),tint('#e6edf4'),wx[3]*.75);   // kar yağınca zemin ağarır
+const tri=u=>1-Math.abs(mod(u,2)-1);
+const OWL=()=>[boatX-50,wl-71];                           // soldaki büyük çamın tepesi
+function pine(g,x,base,h,c,d,snow){
+  px(g,d,x-1,base-3,3,4);
+  for(let j=0;j<h-3;j++){
+    const w=R((j/h*.62+(j%9)/9*.38)*h*.24*Math.min(1,j/6+.2)),y=base-h+j;
+    px(g,c,x-w,y,w*2+1,1);px(g,d,x-w,y,Math.max(1,R(w*.7)),1);
+    if(snow&&j%9<3)px(g,snow,x-w,y,w*2+1,1);
+  }
+}
+function paintLand(){ // duran manzara, paintBg ile birlikte seyrek boyanır
+  const g=land,gy=wl,c=h=>rgb(tint(h)),snowy=wx[3]>.4?c('#e6edf4'):null;
+  g.clearRect(0,0,W,H);
+  const far=x=>gy*.72*(.5+.5*Math.min(1,Math.abs(x-W*.62)/(W*.32)))*(.58*tri(x/61+.35)+.27*tri(x/24+.1)+.1*tri(x/9)+.12);
+  const a=mixV(col(2),col(4),.42),b=mixV(col(2),col(4),.6),cap=mixV(tint('#f2f5fa'),col(2),.25),cap2=mixV(cap,b,.4);
+  for(let x=0;x<W;x++){
+    const h=far(x),y=R(gy-8-h),left=[x+2,x].map(v=>.58*tri(v/61+.35)+.27*tri(v/24+.1)).reduce((p,q)=>p>q),end=gy-7;
+    px(g,rgb(left?b:a),x,y,1,end-y);
+    const s=R(gy*.5+tri(x/5)*7+hash(x)*2)-y;if(s>0)px(g,rgb(left?cap2:cap),x,y,1,s);
+  }
+  const w1=rgb(mixV(tint('#3f6a5c'),col(2),.42)),w2=rgb(mixV(tint('#2c5146'),col(2),.18));
+  for(let x=0;x<W;x++){
+    const h1=25+9*Math.sin(x*.025+2)+tri(x/3)*5,h2=12+6*Math.sin(x*.04)+tri(x/4+.5)*6,e=gy-7;
+    px(g,w1,x,R(gy-6-h1),1,e-R(gy-6-h1));px(g,w2,x,R(gy-6-h2),1,e-R(gy-6-h2));
+  }
+  // patika, ot, taş, çiçek
+  const way=rgb(earth('#8a7a56')),tuft=[rgb(earth('#7f9f55')),rgb(earth('#36553a'))];
+  for(let y=gy+5;y<H;y++){const k=y-gy,m=boatX+6+Math.sin(k*.035)*16+k*.12,w=4+k*.07;for(let x=R(m-w);x<m+w;x++)if((x+y)%2||Math.abs(x-m)<w*.6)px(g,way,x,y)}
+  for(let i=0;i<(H-gy)*W/170;i++){
+    const x=R(hash(i+300)*W),y=R(gy+3+hash(i+500)*(H-gy)),q=hash(i+700);
+    if(q<.8){const f=tuft[i%2];px(g,f,x,y-2,1,3);px(g,f,x-2,y-1,1,2);px(g,f,x+2,y-1,1,2)}
+    else if(q<.9){px(g,c('#8c9096'),x,y-2,5,3);px(g,c('#b3b7ba'),x+1,y-3,3,1);px(g,c('#5f646c'),x,y,5,1)}
+    else if(!snowy)px(g,c(['#f0c2d0','#f3e3a0','#cfd6ff'][i%3]),x,y-1,2,2);
+  }
+  const p1=c('#2f6349'),p2=c('#1d4436');
+  for(let i=0;i<W/22;i++){                               // arka sıradaki çamlar, kamp yeri açık kalır
+    const x=R(i*22+hash(i+40)*14);if(x>boatX-38&&x<boatX+100)continue;
+    pine(g,x,gy-3,R(30+hash(i+60)*26),p1,p2,snowy);
+  }
+  pine(g,...OWL().map((v,i)=>i?gy+1:v),72,p1,p2,snowy);
+  // çadır
+  const x=boatX+72,y=gy-2;
+  for(let j=0;j<27;j++){const w=R(j*.8);px(g,c('#d06a45'),x-w,y-27+j,w*2+1,1);px(g,c('#a34a34'),x-w,y-27+j,Math.max(1,R(w*.45)),1);if(j>7){const v=R((j-7)*.42);px(g,cur[21]>.35?'#ffc978':c('#4a2a2c'),x-v+3,y-27+j,v*2,1)}}
+  px(g,c('#4a3429'),x-1,y-30,2,4);if(snowy)for(let j=0;j<9;j++)px(g,snowy,x-R(j*.8),y-27+j,R(j*1.6)+1,1);
+}
+function flame(x,y,k,t){
+  if(k<=0)return;
+  const s=Math.floor(t*11);
+  for(const [c,w,h] of [['#c93a1e',7,17],['#f07a22',6,13],['#ffc23c',4,9],['#fff0b0',2,5]])
+    for(let i=-w;i<=w;i++){const q=1-Math.abs(i)/(w+1),v=R(h*k*Math.pow(q,.8)*(.62+.5*hash(i*3+s+w)));if(v>0)px(main,c,x+i,y-v,1,v)}
+  for(let i=0;i<7;i++){const q=mod(t*(.35+hash(i)*.3)+hash(i+9),1);main.globalAlpha=(1-q)*Math.min(1,k);px(main,i%2?'#ffb040':'#ffe08a',x-4+hash(i+20)*9+Math.sin(q*7+i)*4-wx[1]*q*20,y-8-q*38*k)}
+  main.globalAlpha=1;
+}
+const BOOK=['.ppp...ppp.','cplppcppplc','cpppp.plppc','cpllpcppllc','cpppp.ppppc','.ccccccccc.'];
+function drawBook(g,x,y,turn){
+  sprite(g,BOOK,{c:'#a83c34',p:'#f6ecd2',l:'#b5a88c'},x,y);
+  if(turn>0){const k=lerp(4,-4,turn),v=R(Math.sin(turn*Math.PI)*3);line(g,'#fffaf0',x+5,y+4-v,x+5+k,y-v);line(g,'#d8ccb0',x+5,y+5-v,x+5+k,y+1-v)}
+}
+const FOX=['.o.o............','.ooo............','kooooo......ooo.','.wwooooooooooooo','...ooooooooo.oww','...owwwwwwoo....'];
+function drawWild(t){
+  if(!guest)return;
+  const g=main,u=guest.t,c=h=>rgb(tint(h));
+  if(guest.k==='yildiz'){for(let i=0;i<16;i++){const q=u*1.5-i*.022;if(q<0||q>1)continue;g.globalAlpha=(1-i/16)*Math.sin(q*Math.PI);px(g,'#f4f7ff',W*.25+q*W*.4,hor*.3+q*hor*.3,i<3?2:1,1)}}
+  else if(guest.k==='baykus'){
+    const [ox,oy]=OWL(),fly=u<3?1-ease(u/3):ease((u-37)/3),x=R(ox+fly*(u<3?W:-90)),y=R(oy-7-fly*24);
+    if(fly>0){const f=Math.sin(t*8)>0?-3:2;line(g,c('#7a624c'),x-6,y+f+2,x,y+3,2);line(g,c('#7a624c'),x+6,y+f+2,x,y+3,2)}
+    px(g,c('#8d7258'),x-3,y,7,8);px(g,c('#c9b08c'),x-1,y+4,3,4);px(g,c('#8d7258'),x-3,y-1);px(g,c('#8d7258'),x+3,y-1);
+    if(mod(t,3.7)>.15){px(g,'#ffd34d',x-2,y+1,2,2);px(g,'#ffd34d',x+1,y+1,2,2)}px(g,'#e0a030',x,y+3);
+  }else{                                                 // tilki: girer, ateşe bakar, gider
+    const mid=boatX+42,x=R(u<9?lerp(W+8,mid,u/9):u<14?mid:lerp(mid,-24,(u-14)/12)),y=wl-11,go=u<9||u>14,s=go?R(Math.sin(t*9)):0;
+    sprite(g,FOX,{o:c('#d9702e'),w:c('#f3e6d6'),k:'#22202a'},x,y);
+    for(const [i,d] of [[3,s],[5,-s],[9,s],[11,-s]])px(g,c('#5a3524'),x+i+d,y+6,1,3);
+    if(cur[21]>.4)px(g,'#ffe08a',x+2,y+1);
+  }
+  g.globalAlpha=1;
+}
+function drawCamp(t){
+  const gy=wl,sx=boatX-16,sy=gy-6,fx=boatX+25,n=cur[21],wet=wx[0]>.5||wx[3]>.6,p=at/dur;
+  main.drawImage(land.canvas,0,0);
+  if(wx[2]>.02){main.globalAlpha=wx[2]*.5;px(main,fogCol(),0,gy-46,W,38);main.globalAlpha=1}
+  drawWild(t);
+  fg.clearRect(0,0,W,H);
+  // oturduğu kütük ve odun yığını
+  px(fg,'#7a5338',sx-11,gy-6,17,7);px(fg,'#99704c',sx-11,gy-6,17,2);px(fg,'#c79b6b',sx+4,gy-5,3,5);px(fg,'#7a5338',sx+5,gy-3);
+  for(const [i,j] of [[0,0],[6,0],[3,-4]]){px(fg,'#8a5f3f',sx-28+i,gy-4+j,5,4);px(fg,'#c79b6b',sx-27+i,gy-3+j,3,2)}
+  for(let i=-2;i<3;i++){px(fg,'#777c84',fx+i*5-2,gy-1+(i%2?1:0),5,3);px(fg,'#9ea3a8',fx+i*5-1,gy-1+(i%2?1:0),3,1)}
+  line(fg,'#5e3f2c',fx-7,gy-1,fx+5,gy-5,3);line(fg,'#74503a',fx+7,gy-1,fx-5,gy-5,3);
+
+  let mx=sx,my=sy,o={head:0},tf=[16,-7],tb=[9,-7],stick=null,flare=0;
+  const book=turn=>(x,y)=>drawBook(fg,mx+7,my-14,turn);
+  if(mode==='intro'){                                    // soldan gelir, oturur, ateşi yakar, telefonunu açar
+    const k=ease(T/4.2);mx=R(lerp(-14,sx,k));my=R(lerp(gy-9,sy,ease((T-4.2)*3)));
+    if(T<4.4){o.walk=k<.99?T+.01:0;tf=[5,-1];tb=[-2,-1]}
+    else if(T<7.2){tf=[18+Math.sin(T*16),-1];tb=[16-Math.sin(T*16),0]}
+    if(phoned){tb=[9,-13];o.item=(x,y)=>px(fg,'#14161f',x,y-5,3,6)}
+  }else{
+    o.head=playing&&act!=='odun'?+(mod(t*1.25,1)<.5):0;
+    if(act==='oku'){const v=mod(at,8);o.item=book(v>7.2?(v-7.2)/.8:0);o.head=1;if(v>6.9)tf=[lerp(17,9,ease((v-7.1)/.8)),-12]}
+    if(act==='oku2'){o.item=book(0);o.head=-1}           // başını kaldırıp ateşe bakar
+    if(act==='phone'){tb=[9,-13];o.item=(x,y)=>px(fg,'#14161f',x,y-5,3,6)}
+    if(act==='tea'){const sip=mod(at,4)>2.4;tb=sip?[7,-14]:[11,-7];o.item=(x,y)=>{px(fg,'#b5452a',x,y-4,3,4);px(fg,'#f0e6d8',x,y-5,3,1);for(let i=0;i<3;i++)px(fg,'#ffffff66',x+1+Math.sin(t*3+i)*1.2,y-7-i*2)}}
+    if(act==='stretch'){tf=[5,-25];tb=[-4,-25];o.head=-1;o.shut=1}
+    if(act==='nap'){o.head=2;o.shut=1;tf=[13,-3];tb=[9,-3]}
+    if(act==='odun'){
+      if(p<.4){tb=[-13,-1];tf=[6,-3];stick=p>.2?[-13,-3]:null}
+      else if(p<.72){const q=(p-.4)/.32;tb=[lerp(-8,17,q),-14];tf=[lerp(6,17,q),-12];stick=[lerp(-13,fx-mx,q),lerp(-3,-2,q)-Math.sin(q*Math.PI)*20]}
+      else flare=Math.sin((p-.72)/.28*Math.PI);
+    }
+  }
+  const s=.28;hf=mixV(hf,tf,s);hb=mixV(hb,tb,s);o.f=hf;o.b=hb;
+  drawMan(mx,my,o,t);
+  if(o.walk==null)px(fg,'#4a2f24',mx+6,my+4,6,2);        // ayakkabı
+  if(act==='nap'&&mode==='sea')drawBook(fg,mx+3,my-9,0);
+  if(stick)px(fg,'#8a5f3f',mx+stick[0]-4,my+stick[1],9,3);
+  if(wet){                                               // yağmurda ve karda branda
+    px(fg,'#5b4030',sx-24,gy-38,2,38);px(fg,'#5b4030',sx+16,gy-47,2,47);
+    for(let i=-29;i<=22;i++){const y=gy-40-R((i+24)*.22)+R(Math.sin(t*2+i*.2)*wx[1]*1.5);px(fg,i%8?'#4f8f86':'#3d756e',sx+i,y,1,4);px(fg,wx[3]>.6?'#eef3f7':'#6fb0a5',sx+i,y,1,wx[3]>.6?2:1)}
+  }
+  fg.globalCompositeOperation='source-atop';fg.globalAlpha=Math.min(.7,cur[18]+wx[5]*.12)*(1-lit*.35);fg.fillStyle=rgb(col(5));fg.fillRect(0,0,W,H);
+  fg.globalCompositeOperation='source-over';fg.globalAlpha=1;
+  main.globalAlpha=.25;px(main,'#101a18',sx-12,gy+1,24,2);main.globalAlpha=1;
+  if(lit){                                               // ateşin yere vuran ışığı
+    const f=.9+.1*Math.sin(t*9)*Math.sin(t*5.3);main.save();main.globalCompositeOperation='lighter';
+    for(const k of [1,.7,.42]){main.globalAlpha=(.05+n*.1)*lit;for(let j=-9;j<=9;j++){const w=R(54*k*f*Math.sqrt(1-(j/9.5)**2));if(gy+2+j*k>=gy-5)px(main,'#ff8a35',fx-w,gy+2+R(j*k),w*2,1)}}
+    main.restore();
+  }
+  main.drawImage(fg.canvas,0,0);
+  if(lit){
+    flame(fx,gy-2,lit*(1+flare*.5)*(wet?.8:1),t);
+    glow(main,fx,gy-9,R((34+Math.sin(t*8)*1.5)*(1+flare*.2)),'#ff8a30',(.1+n*.3)*lit);
+  }
+  extras(t,mx,my);
+}
+
 /* ---------- Senaryo ---------- */
 let mode='title',T=0,cam=0,act='sit',at=0,dur=9,phoned=false,count=0,junk=0,guest=null,item='hamsi',splash=null;
 let hf=[14,-6],hb=[8,-4],gull={t:-25,x:0,y:0};
 const IDLE={sit:[8,14],phone:[9,16],tea:[9,12],stretch:[2.5,3],nap:[10,16]};
-const DUR={bite:1.6,reel:1.6,lift:.7,hold:2,toss:.75,cast:1.3};
+const CAMP=['oku2','oku2','odun','odun','tea','phone','stretch','nap'];   // kitaptan başını kaldırınca yaptıkları
+const DUR={bite:1.6,reel:1.6,lift:.7,hold:2,toss:.75,cast:1.3,oku:32,oku2:4,odun:2.6};
 function setAct(a){act=a;at=0;dur=IDLE[a]?lerp(...IDLE[a],Math.random()):DUR[a]}
 function next(){
+  if(place==='dag')return setAct(act==='oku'?CAMP[Math.floor(Math.random()*CAMP.length)]:'oku');
   if(IDLE[act]){
     if(Math.random()<.42){
       const f=Object.keys(FMAP);const j=Object.keys(JUNK),l=Math.random()<.06?j:f;item=l[Math.floor(Math.random()*l.length)];return setAct('bite');
@@ -537,22 +685,34 @@ function next(){
   }
   setAct({bite:'reel',reel:'lift',lift:'hold',hold:'toss',toss:'cast'}[act]);
 }
-const GUESTS={yunus:18,kopekbaligi:30,balina:45};
+const GUESTS={deniz:{yunus:18,kopekbaligi:30,balina:45},dag:{yildiz:7,baykus:18,tilki:25}};
+//            süre, konuşma anı, söz
+const GUEST={yunus:[15,4,'Yunuslar!'],kopekbaligi:[34,9,'Köpekbalığı mı o?!'],balina:[17,4,'Balina…'],yildiz:[1.3,.9,'Yıldız kaydı!'],baykus:[40,4,'Baykuş mu o?'],tilki:[26,9,'Şşt… Tilki.']};
+const NIGHT=['yildiz','baykus'];
 const ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
-$('go').onclick=()=>{startNature();audio.preload='auto';audio.src=STATIONS[station][1];audio.play().catch(()=>{});audio.pause();awake();   // iPhone müziğe ancak dokunuş anında izin verir
-  tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
-$('skip').onclick=()=>{mode='sea';cam=W+300;setAct('cast');openPhone()};
+function start(p){place=p;frame=0;placeBtn();startNature();mix();audio.preload='auto';audio.src=STATIONS[station][1];audio.play().catch(()=>{});audio.pause();awake();   // iPhone müziğe ancak dokunuş anında izin verir
+  tick=Date.now();$('info').hidden=false;timer();mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()}
+$('go').onclick=()=>start('deniz');
+$('goDag').onclick=()=>start('dag');
+function arrive(){mode='sea';cam=W+300;T=99;guest=splash=null;lit=place==='dag'?1:0;setAct(lit?'oku':'cast');mix()}
+function placeBtn(){$('place').textContent=place==='dag'?'Denize dön':'Dağa git';cv.setAttribute('aria-label',place==='dag'?'Pixel art dağ manzarası: ateş başında kitap okuyan bir adam':'Pixel art deniz manzarası: teknesinde balık tutan bir adam')}
+$('place').onclick=()=>{place=place==='dag'?'deniz':'dag';frame=0;seaTime=0;timer();placeBtn();arrive()};
+placeBtn();
+$('skip').onclick=()=>{arrive();openPhone()};
 
 function update(dt){
   phase=(phase+dt/1440)%1;
   const k=1-Math.exp(-dt*1.1);
   cur=mixV(cur,palTarget(),k);wx=mixV(wx,WEATHER[weather].slice(1),k);
-  if(mode==='intro'){T+=dt;if(T>3.7&&T-dt<=3.7)splash={x:45,t:0};if(T>6.3&&!phoned)openPhone();cam=ease((T-5.8)/8)*(W+300);if(T>14){mode='sea';setAct('cast')}}
+  if(mode==='intro'&&place==='dag'){
+    T+=dt;const was=lit;lit=ease((T-5.2)/2);if(lit&&!was)mix();
+    if(T>7.2&&!phoned)openPhone();if(T>11){mode='sea';setAct('oku')}
+  }else if(mode==='intro'){T+=dt;if(T>3.7&&T-dt<=3.7)splash={x:45,t:0};if(T>6.3&&!phoned)openPhone();cam=ease((T-5.8)/8)*(W+300);if(T>14){mode='sea';setAct('cast')}}
   else if(mode==='sea'){if(cam<W+300)cam=Math.min(W+300,cam+dt*70);at+=dt;if(at>=dur)next()}
   // büyük misafirler: her an gelebilir, hiç gelmeyebilir. Sayılar ortalama bekleme (dakika).
-  if(mode==='sea'&&!guest)for(const [k,min] of Object.entries(GUESTS))if(Math.random()<dt/(min*60)){guest={k,t:0,said:false};break}
+  if(mode==='sea'&&!guest)for(const [k,min] of Object.entries(GUESTS[place]))if((cur[21]>.6||!NIGHT.includes(k))&&Math.random()<dt/(min*60)){guest={k,t:0,said:false};break}
   if(guest){
-    guest.t+=dt;const [len,at,words]={yunus:[15,4,'Yunuslar!'],kopekbaligi:[34,9,'Köpekbalığı mı o?!'],balina:[17,4,'Balina…']}[guest.k];
+    guest.t+=dt;const [len,at,words]=GUEST[guest.k];
     if(!guest.said&&guest.t>at){guest.said=true;bubble(words,4)}
     if(guest.t>len)guest=null;
   }
@@ -562,8 +722,9 @@ function update(dt){
 function draw(t){
   if(frame++%6===0)paintBg();
   main.drawImage(bg.canvas,0,0);
-  drawSky(t);drawFar(t,cam);
-  const fogC=rgb(mixV(col(2),[215,222,232],.35));
+  drawSky(t);if(place==='dag')return drawCamp(t);
+  drawFar(t,cam);
+  const fogC=fogCol();
   if(wx[2]>.02){main.globalAlpha=wx[2]*.55;px(main,fogC,0,hor-22,W,30);main.globalAlpha=wx[2]*.35;px(main,fogC,0,hor-40,W,64);main.globalAlpha=1}
   drawSea(t,cam);drawGuest(t);
 
@@ -645,7 +806,6 @@ function draw(t){
     glow(main,lx+1,ly-16,24,'#ffa040',n*.55);px(main,'#ffeaa8',lx,ly-18,2,3);
     const d=boatX-52-cam;if(d>-40){glow(main,d-21,wl-37,22,'#ffa040',n*.5);px(main,'#ffeaa8',d-22,wl-39,3,4)}
   }
-  if(mode==='sea'?act==='phone':phoned){const X=mx+hb[0],Z=my+hb[1];px(main,'#bfe4ff',X,Z-4,1,4);glow(main,X-2,Z-5,9,'#7fb8ff',.2+n*.35)}
   // martı: gelir, pruvaya konar, gider
   const g=gull.t;
   if(mode==='sea'&&g>0){
@@ -655,12 +815,17 @@ function draw(t){
     else if(g<36)drawGull(hx,hy,false,t);
     else if(g<42)drawGull(lerp(hx,-10,((g-36)/6)**2),lerp(hy-3,hor*.2,(g-36)/6),true,t);
   }
-  // notalar, uyku, ünlem
+  if(act==='bite'){px(main,'#ffd34d',mx,my-33,2,5);px(main,'#ffd34d',mx,my-26,2,2)}
+  extras(t,mx,my);
+}
+const fogCol=()=>rgb(mixV(col(2),[215,222,232],.35));
+function extras(t,mx,my){ // iki sahnede ortak: telefon ışığı, notalar, uyku, hava, balon
+  const n=cur[21];
+  if(mode==='sea'?act==='phone':phoned){const X=mx+hb[0],Z=my+hb[1];px(main,'#bfe4ff',X,Z-4,1,4);glow(main,X-2,Z-5,9,'#7fb8ff',.2+n*.35)}
   if(playing)for(let i=0;i<2;i++){const k=mod(t*.28+i*.5,1),X=mx+12+k*12+Math.sin(k*9+i)*3,Z=my-20-k*24;main.globalAlpha=Math.sin(k*Math.PI)*.8;px(main,'#ffe9b0',X,Z,2,2);px(main,'#ffe9b0',X+2,Z-4,1,5);px(main,'#ffe9b0',X+2,Z-4,3,1)}
   main.globalAlpha=1;
   if(act==='nap'&&mode==='sea'){const k=mod(t*.5,1),X=mx-8-k*6,Z=my-26-k*10;main.globalAlpha=1-k;px(main,'#fff',X,Z,4,1);px(main,'#fff',X+2,Z+1);px(main,'#fff',X+1,Z+2);px(main,'#fff',X,Z+3,4,1);main.globalAlpha=1}
-  if(act==='bite'){px(main,'#ffd34d',mx,my-33,2,5);px(main,'#ffd34d',mx,my-26,2,2)}
-  drawWeather(t,fogC);
+  drawWeather(t,fogCol());
 
   const fish=act==='hold'&&mode==='sea',text=fish?(JUNK[item]?JUNK[item][0]:item[0].toLocaleUpperCase('tr')+item.slice(1)+'!'):clock<talkEnd?talk:'';
   $('say').hidden=!text;
