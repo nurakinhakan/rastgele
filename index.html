@@ -2,10 +2,16 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12162c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Rastgele</title>
 <meta name="description" content="Çalışırken arkada dursun: pixel art bir deniz, bir balıkçı ve lofi.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%231c2850' d='M0 0h8v8H0z'/><path fill='%23e8b33a' d='M3 2h2v2H3z'/><path fill='%23e9e4d4' d='M1 4h6v1H1zM2 5h4v1H2z'/></svg>">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@600&display=swap">
@@ -13,7 +19,7 @@
 :root{--ink:#12162c;--paper:#f1e9d6;--dim:#aeb2cc;--amber:#f0b840}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:21px/1.2 "Jersey 15",ui-monospace,monospace}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:var(--ink);color:var(--paper);font:21px/1.2 "Jersey 15",ui-monospace,monospace}
 canvas{position:fixed;inset:0;image-rendering:pixelated}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
@@ -50,9 +56,25 @@ button{cursor:pointer;background:none;border:0}
 @keyframes bop{0%,100%{transform:none}25%{transform:translateY(-2px)}50%{transform:translate(1px,0)}75%{transform:translate(-1px,-2px)}}
 @media(prefers-reduced-motion:reduce){#song.live svg{animation:none}}
 .idle #bar{opacity:0;pointer-events:none}
+#info{left:calc(18px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top))}
+#skip{right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
+#bar{left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+@media(pointer:coarse){
+  #bar button,#bar select,#skip,#close,#heard .solid{min-height:44px}
+  #bar button{min-width:40px}
+  #bar button svg{margin:auto}
+  #bar input{height:44px}
+  /* gizliyken dokunuş sadece menüyü açsın, altındaki tuşa basmasın */
+  #bar{transition:opacity .6s,visibility 0s .4s}
+  .idle #bar{visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+}
 @media(max-width:700px){
-  #title{top:5%}
-  #bar{left:8px;bottom:8px;max-width:calc(100vw - 16px);gap:4px}
+  #title{top:calc(5% + env(safe-area-inset-top))}
+  #bar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:none;gap:4px;flex-wrap:wrap}
+  #bar>div{flex:1 1 auto}
+  #bar>div:last-child{order:-1}
+  #bar button,#bar select,#bar input{flex:1 1 auto}
+  #bar #music{flex:none}
 }
 #heard{width:min(560px,calc(100vw - 32px));max-height:min(70vh,640px);background:var(--ink);color:var(--paper);border:4px solid var(--paper);padding:18px 20px}
 #heard::backdrop{background:#0008}
@@ -118,7 +140,7 @@ let on=false,playing=false,track='',moved=0,pos=0,retry,syncRadio=()=>{};
 function tune(){
   on=true;clearTimeout(retry);moved=Date.now();track='';
   const [name,url,,site]=STATIONS[station];
-  $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';
+  $('site').textContent=name;$('site').href=site;$('track').textContent=': bağlanıyor…';lockScreen('Rastgele');
   syncRadio();musicBtn();
   if(audio.error||audio.src!==url)audio.src=url;   // girişte bağlanmaya başladıysa baştan alma
   audio.play().catch(e=>{if(e.name==='NotAllowedError'){stop();$('track').textContent=': başlatmak için çal tuşuna bas'}});
@@ -134,13 +156,16 @@ function fail(){ // sıradaki radyoya geç, hepsi susarsa biraz bekleyip baştan
   clearTimeout(retry);retry=setTimeout(tune,15000);
 }
 const ICON={play:'M1 0h1v1h-1zM2 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1z',pause:'M1 0h1v1h-1zM2 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z'};
+audio.onpause=()=>{if(on&&audio.paused&&!audio.ended)stop()};   // arama, kulaklık çıkması, kilit ekranı: takıldı sanıp kanal değiştirme
+if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',()=>tune());navigator.mediaSession.setActionHandler('pause',()=>stop())}
+function lockScreen(title){if(window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title,artist:STATIONS[station][0],album:'Rastgele',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
 function musicBtn(){const b=$('music');b.title=on?'Durdur':'Çal';b.setAttribute('aria-label',on?'Müziği durdur':'Müziği çal');b.querySelector('path').setAttribute('d',on?ICON.pause:ICON.play)}
 async function nowPlaying(){
   if(!on)return;
   const at=station;
   try{
     const song=(await(await fetch(STATIONS[at][2])).json()).now_playing.song,t=[song.artist,song.title].filter(Boolean).join(' - ');
-    if(on&&playing&&at===station&&t&&t!==track){track=t;$('track').textContent=': '+t;bubble('♪ '+t,8);note(t)}
+    if(on&&playing&&at===station&&t&&t!==track){track=t;$('track').textContent=': '+t;lockScreen(t);bubble('♪ '+t,8);note(t)}
   }catch{if(playing&&!track)$('track').textContent=''}  // parça adı süs, müzik onsuz da çalar
 }
 audio.onplaying=()=>{playing=true;moved=Date.now();dead.clear();if(!track)$('track').textContent='';nowPlaying()};
@@ -171,6 +196,8 @@ setInterval(nowPlaying,20000);
 let ac,gains,natureOn=store.get('nature')!=='0';
 const vol=(k,d)=>{const v=parseFloat(store.get(k));return v>=0&&v<=1?v:d};
 $('mvol').value=audio.volume=vol('mvol',.7);$('nvol').value=vol('nvol',.6);
+{const v=audio.volume,x=v>.5?.25:.75;audio.volume=x;const ok=Math.abs(audio.volume-x)<.01;audio.volume=v;   // iPhone sesi sadece yan tuşlarla değiştirir
+  if(!ok)$('mvol').hidden=document.querySelector('label[for=mvol]').hidden=true}
 $('mvol').oninput=e=>{audio.volume=e.target.value;store.set('mvol',e.target.value)};
 $('nvol').oninput=e=>{store.set('nvol',e.target.value);mix()};
 $('nature').onclick=()=>{natureOn=!natureOn;store.set('nature',natureOn?'1':'0');mix()};
@@ -196,6 +223,11 @@ function startNature(){
   const bp=filt('bandpass',430,1.6),wg=gain(.5);lfo(.09,190,bp.frequency);lfo(.23,70,bp.frequency);lfo(.13,.3,wg.gain);lfo(.31,.12,wg.gain);chain(soft,bp,wg,gains.wind);
   mix();
 }
+// telefonda ekran sönmesin; arka plandan dönünce ekran kilidi ve hava sesi geri gelsin
+const awake=()=>navigator.wakeLock?.request('screen').catch(()=>{});
+const revive=()=>{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode!=='title'){awake();revive()}});
+addEventListener('pointerup',revive);
 function mix(){
   $('nature').setAttribute('aria-pressed',natureOn);
   if(!ac)return;
@@ -496,7 +528,8 @@ function next(){
 }
 const GUESTS={yunus:18,kopekbaligi:30,balina:45};
 const ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
-$('go').onclick=()=>{startNature();audio.preload='auto';audio.src=STATIONS[station][1];tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
+$('go').onclick=()=>{startNature();audio.preload='auto';audio.src=STATIONS[station][1];audio.play().catch(()=>{});audio.pause();awake();   // iPhone müziğe ancak dokunuş anında izin verir
+  tick=Date.now();$('info').hidden=false;$('timer').textContent='Denizde: 0 dk';mode='intro';T=0;$('title').hidden=true;$('skip').hidden=false;$('skip').focus()};
 $('skip').onclick=()=>{mode='sea';cam=W+300;setAct('cast');openPhone()};
 
 function update(dt){

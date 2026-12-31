@@ -8,4 +8,4 @@ Canlı: https://nurakinhakan.github.io/rastgele/
 - Müzik: [Code Radio](https://coderadio.freecodecamp.org/) ve [Pueblo Vista Radio](https://pueblo-vista.com/radio/). Yayınlar onlara ait, site sadece doğrudan çalar.
 - "Dinlediklerim": o oturumda çalan parçalar, kopyalanabilir.
 - Hava sesleri tarayıcıda üretilir, ses dosyası yok.
-- Tek dosya: `index.html`. Radyo listesi dosyadaki `STATIONS` içinde. Test: `node test.mjs` (radyoların ayakta olduğunu da kontrol eder).
+- Uygulama tek dosya: `index.html`. Telefonda ana ekrana eklenebilir (`manifest.webmanifest`, `icon-*.png`). Radyo listesi dosyadaki `STATIONS` içinde. Test: `node test.mjs` (radyoların ayakta olduğunu da kontrol eder).
